@@ -1,0 +1,41 @@
+# === 보안 및 비밀키 (절대 공개 금지) ===
+*.key
+*.pem
+*.env
+*.env.*
+server_env.txt
+*_secret*
+*credentials*
+
+# === 사내 업무 앱 / 내부 데이터 (공식 홈페이지 저장소 분리) ===
+sales_daybook/
+sales.html
+jun_helper/
+family_travel/
+Claude outputs/
+영업도우미_인수인계서.md
+check_trocar_sb.py
+diagnose_db.py
+*_push.py
+push_*.py
+
+# === 데이터/문서/DB/아카이브 ===
+*.xlsx
+*.xls
+*.csv
+*.db
+*.sqlite
+*.sqlite3
+*.zip
+*.bundle
+*.py
+*.ps1
+*.bat
+
+# === 로컬 캐시 및 IDE ===
+temp_sync_dir/
+__pycache__/
+.agents/
+.antigravity/
+.vscode/
+images/README_*.txt

@@ -1,0 +1,809 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>회사소개 | 준메디칼 주식회사</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── 동아제약 스타일 인사말 레이아웃 ── */
+    .greeting-donga-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 580px) 310px;
+      gap: 114px; /* 약 3cm (96 DPI 기준 113.4px) 글과 사진 사이 시각적 여백 */
+      align-items: start;
+      justify-content: start;
+      margin: 28px 0 0 76px; /* 좌측으로부터 약 2cm (75.6px) 여백을 주어 편안한 시야 확보 */
+    }
+
+    .greeting-content-col {
+      display: flex;
+      flex-direction: column;
+      max-width: 580px;
+      text-align: left;
+    }
+
+    .greeting-main-headline {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.38;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+      text-align: left;
+    }
+
+    .greeting-main-headline strong {
+      color: var(--sky);
+      font-weight: 900;
+    }
+
+    .greeting-desc-wrap p {
+      font-size: 15px;
+      color: #334155;
+      line-height: 1.9;
+      text-align: left;
+      word-break: keep-all;
+      margin-bottom: 16px;
+    }
+
+    /* 2번째 단락부터 책자형 양쪽 정렬(Justify) */
+    .greeting-desc-wrap p:not(:first-child):not(.greeting-closing-thanks) {
+      text-align: justify;
+      text-justify: inter-word;
+      word-break: keep-all;
+    }
+
+    .greeting-desc-wrap p strong {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .greeting-closing-thanks {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 10px;
+      margin-bottom: 0 !important;
+      text-align: left !important;
+    }
+
+    .greeting-profile-col {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 310px;
+      position: sticky;
+      top: 100px;
+    }
+
+    .greeting-photo-card {
+      width: 100%;
+      height: 380px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .greeting-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .greeting-sign-block {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .greeting-name-box {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .greeting-role {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--sub);
+      margin-bottom: 4px;
+      letter-spacing: -0.01em;
+    }
+
+    .greeting-name {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: 0.15em;
+    }
+
+    .greeting-signature-box {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 1140px) {
+      .greeting-donga-layout {
+        margin-left: 24px;
+        gap: 60px;
+      }
+    }
+    @media (max-width: 960px) {
+      .greeting-donga-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        margin: 24px auto 0;
+        max-width: 600px;
+      }
+      .greeting-profile-col {
+        position: static;
+        max-width: 400px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .greeting-main-headline {
+        font-size: 26px;
+      }
+    }
+
+    /* 연혁 (History) - 신뢰감 있는 와이드 마일스톤 카드 레이아웃 */
+    #history {
+      padding: 88px 0;
+    }
+    .history-intro-wrap {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .history-intro-tit {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.65;
+      letter-spacing: -0.02em;
+    }
+    .history-intro-tit span {
+      color: var(--sky);
+    }
+    .history-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 28px; /* 카드와 카드 사이 상하단 간격을 28px로 여유있게 넓힘 */
+    }
+    .history-milestone-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--sky);
+      border-radius: 16px;
+      padding: 34px 40px; /* 내부 상하단 패딩을 34px로 확장하여 시원한 공간감 확보 */
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      align-items: center;
+      gap: 36px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s ease;
+    }
+    .history-milestone-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+      border-color: #cbd5e1;
+      border-left-color: var(--blue);
+    }
+    /* 현재 연도(2026) 강조 */
+    .history-milestone-card.card-current {
+      border-left-color: #0284c7;
+      background: linear-gradient(to right, #f8fafc 0%, #ffffff 40%);
+    }
+    .history-year-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .history-year-num {
+      font-family: 'Inter', 'Pretendard', sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    .history-tag {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: -0.01em;
+    }
+    .tag-corp { background: #e0f2fe; color: #0369a1; }
+    .tag-growth { background: #e0f2fe; color: #0284c7; }
+    .tag-partner { background: #f1f5f9; color: #475569; }
+    .tag-found { background: #e0e7ff; color: #3730a3; }
+
+    .history-events-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px; /* 이벤트 행 간 간격을 16px로 넓힘 */
+    }
+    .history-event-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .history-event-badge {
+      font-family: 'Inter', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--sky);
+      background: rgba(2, 132, 199, 0.08);
+      padding: 4px 11px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      min-width: 42px;
+      text-align: center;
+    }
+    .history-event-desc {
+      font-size: 15.5px;
+      color: var(--text);
+      line-height: 1.65;
+      letter-spacing: -0.015em;
+    }
+    .history-event-desc strong {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    @media (max-width: 768px) {
+      #history { padding: 60px 0; }
+      .history-container { gap: 18px; }
+      .history-milestone-card {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 24px 20px;
+      }
+      .history-year-col {
+        flex-direction: row;
+        align-items: center;
+        gap: 14px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--border-light);
+      }
+      .history-year-num { font-size: 28px; }
+      .history-event-desc { font-size: 14.5px; }
+    }
+
+    /* 오시는 길 */
+    .location-grid {
+      display: grid; grid-template-columns: 1fr 360px; gap: 32px; align-items: stretch;
+    }
+    .map-container {
+      width: 100%; height: 100%; min-height: 380px; border-radius: var(--radius);
+      overflow: hidden; border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column;
+    }
+    .map-container iframe { width: 100%; flex: 1 1 auto; border: none; }
+    .map-naver-link {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 16px; background: var(--white); border-top: 1px solid var(--border);
+      font-size: 13.5px; font-weight: 600; color: var(--navy); text-decoration: none;
+      flex: 0 0 auto; transition: background .15s;
+    }
+    .map-naver-link:hover { background: var(--bg); }
+    .map-naver-link svg { flex: 0 0 auto; }
+    .location-info { display: flex; flex-direction: column; gap: 16px; }
+    .location-card {
+      background: var(--white); border-radius: var(--radius);
+      box-shadow: var(--shadow-sm); padding: 22px;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--sky);
+    }
+    .location-card h4 { font-size: 14.5px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .location-card p  { font-size: 13.5px; color: var(--sub); line-height: 1.8; }
+    .location-card a  { color: var(--sky); font-weight: 500; }
+    .location-card a:hover { text-decoration: underline; }
+
+    @media (max-width: 768px) {
+      .greeting-layout  { grid-template-columns: 1fr; }
+      .greeting-img-wrap { justify-self: center; }
+      .location-grid    { grid-template-columns: 1fr; }
+      .map-container    { min-height: 260px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ★ 헤더 (수정 금지) ★ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-ko">준 메 디 칼</span>
+      <span class="logo-en">JUN MEDICAL Co., Ltd.</span>
+    </a>
+    <button class="nav-toggle" onclick="toggleNav()" aria-label="메뉴">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="site-nav" id="siteNav">
+      <li>
+        <a href="about.html">회사소개</a>
+        <ul class="dropdown">
+          <li><a href="about.html#greeting">인사말</a></li>
+          <li><a href="about.html#history">연혁</a></li>
+          <li><a href="about.html#location">오시는 길</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="products.html">취급제품</a>
+        <ul class="dropdown">
+          <li><a href="products-laparoscopy.html">복강경 수술기구</a></li>
+          <li><a href="products-drape.html">수술포·멸균포</a></li>
+          <li><a href="products-dvt.html">DVT 예방장비</a></li>
+          <li><a href="products-sitzbath.html">좌욕온수 세정기</a></li>
+          <li><a href="products-etc.html">기타 의료소모품</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="brands.html">파트너 브랜드</a>
+        <ul class="dropdown">
+          <li><a href="brands.html#wisap">WISAP (독일)</a></li>
+          <li><a href="brands.html#coopersurgical">CooperSurgical (미국)</a></li>
+          <li><a href="brands.html#sejong">세종헬스케어</a></li>
+          <li><a href="brands.html#mb2020">MB2020</a></li>
+          <li><a href="brands.html#bowon">보원테크</a></li>
+        </ul>
+      </li>
+      <li><a href="careers.html">인재채용</a></li>
+      <li><a href="contact.html" class="btn-inquiry">견적·문의</a></li>
+      <li>
+        <a href="mall.html" target="_blank" rel="noopener noreferrer" class="btn-shop">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span>온라인몰</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <h1>회사소개</h1>
+    <p>신뢰와 전문성으로 의료 현장을 지원하는 준메디칼 주식회사입니다.</p>
+  </section>
+
+  <!-- 서브 네비게이션 바 -->
+  <div class="sub-nav-bar">
+    <div class="sub-nav-inner">
+      <ul class="sub-depth-tabs">
+        <li><a href="about.html#greeting">인사말</a></li>
+        <li><a href="about.html#history">연혁</a></li>
+        <li class="active"><a href="about.html#location">오시는 길</a></li>
+      </ul>
+      <div class="breadcrumbs">
+        <a href="index.html">홈</a>
+        <span>회사소개</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ★ 인사말 ★ -->
+  <section class="section" id="greeting">
+    <div class="section-inner">
+      <div class="section-label">Greeting</div>
+      <h2 class="section-title">인사말</h2>
+      <div class="divider"></div>
+      <div class="greeting-donga-layout">
+        <!-- 좌측: 인사말 본문 영역 -->
+        <div class="greeting-content-col">
+          <h3 class="greeting-main-headline">
+            안녕하십니까?<br>
+            <strong>준메디칼</strong>을 찾아 주셔서 감사합니다.
+          </h3>
+          
+          <div class="greeting-desc-wrap">
+            <p>
+              준메디칼은 의료 현장의 최일선에서 환자의 생명과 건강을 지키는 의료진을 위해,<br>
+              검증된 품질의 정밀 의료기기와 필수 의료 소모품을 안정적으로 공급해 온 의료기기 전문 유통 기업입니다.
+            </p>
+            <p>
+              저희는 글로벌 스탠다드의 <strong>정밀 복강경 수술기구(독일 WISAP, 미국 CooperSurgical)</strong>를 비롯하여, 수술실의 안전과 감염 예방을 책임지는 <strong>맞춤형 수술포·멸균포(세종헬스케어)</strong>, 환자의 수술 전후 안전을 위한 <strong>DVT 예방장비(MB2020)</strong>에 이르기까지 의료기관에 최적화된 토탈 솔루션을 공급하고 있습니다.
+            </p>
+            <p>
+              단순한 제품 공급에 그치지 않고, 병원과 의료진의 목소리에 항상 귀 기울이며 신속한 납기와 철저한 사후 관리, 투명하고 정직한 파트너십을 통해 고객의 신뢰에 보답하고자 합니다.
+            </p>
+            <p>
+              앞으로도 준메디칼은 의료 현장의 든든한 동반자로서, 더 나은 치료 환경 조성과 국민 보건 향상에 기여하는 신뢰받는 기업이 될 것을 약속드립니다.
+            </p>
+            <p class="greeting-closing-thanks">감사합니다.</p>
+          </div>
+        </div>
+
+        <!-- 우측: 대표이사 사진 및 서명 영역 -->
+        <div class="greeting-profile-col">
+          <div class="greeting-photo-card">
+            <img src="images/ceo-photo.jpg" alt="준메디칼 대표이사 사장 이우진" onerror="this.src='images/이우진사장님.jpg';">
+          </div>
+          <div class="greeting-sign-block">
+            <div class="greeting-name-box">
+              <span class="greeting-role">준메디칼 주식회사 대표</span>
+              <strong class="greeting-name">이 &nbsp; 우 &nbsp; 진</strong>
+            </div>
+            <div class="greeting-signature-box" title="대표이사 서명 (추후 변경 가능)">
+              <!-- 대표 서명 (추후 실제 서명 이미지로 교체 가능) -->
+              <svg viewBox="0 0 160 60" width="140" height="52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 42 C 25 18, 42 12, 58 26 C 72 38, 68 50, 84 28 C 96 12, 112 18, 126 32 C 136 42, 148 24, 154 35" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+                <path d="M35 34 L 140 34" stroke="#1e293b" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                <path d="M68 15 L 82 48" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ★ 연혁 ★ -->
+  <section class="section bg-gray" id="history">
+    <div class="section-inner">
+      <div class="section-label">History</div>
+      <h2 class="section-title">연혁</h2>
+      <div class="divider"></div>
+
+      <!-- 세종헬스케어 스타일 소개 문구 -->
+      <div class="history-intro-wrap reveal">
+        <p class="history-intro-tit">
+          <span>준메디칼은 의료기기 전문 유통기업</span>으로<br>
+          최상의 품질과 신뢰를 바탕으로 의료 현장을 선도해 나갑니다.
+        </p>
+      </div>
+
+      <!-- 와이드 마일스톤 카드 컨테이너 -->
+      <div class="history-container">
+
+        <!-- 2026년 -->
+        <div class="history-milestone-card card-current reveal">
+          <div class="history-year-col">
+            <div class="history-year-num">2026</div>
+            <span class="history-tag tag-corp">법인 전환 · 현재</span>
+          </div>
+          <div class="history-events-col">
+            <div class="history-event-row">
+              <span class="history-event-badge">01.</span>
+              <span class="history-event-desc"><strong>준메디칼 주식회사 법인 설립</strong> (법인 전환)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2014년 -->
+        <div class="history-milestone-card reveal">
+          <div class="history-year-col">
+            <div class="history-year-num">2014</div>
+            <span class="history-tag tag-growth">사명 변경 · 사업 확장</span>
+          </div>
+          <div class="history-events-col">
+            <div class="history-event-row">
+              <span class="history-event-badge">06.</span>
+              <span class="history-event-desc"><strong>'준메디칼(Jun Medical)'</strong> 사명 변경 및 사업 영역 확대</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2012년 -->
+        <div class="history-milestone-card reveal">
+          <div class="history-year-col">
+            <div class="history-year-num">2012</div>
+            <span class="history-tag tag-partner">산모 케어 라인업</span>
+          </div>
+          <div class="history-events-col">
+            <div class="history-event-row">
+              <span class="history-event-badge">•</span>
+              <span class="history-event-desc"><strong>보원테크</strong>(산모 전용 좌욕·온수세정기) 대전·충청 공식 대리점 계약 체결</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2010년 -->
+        <div class="history-milestone-card reveal">
+          <div class="history-year-col">
+            <div class="history-year-num">2010</div>
+            <span class="history-tag tag-partner">수술포·멸균포 공급</span>
+          </div>
+          <div class="history-events-col">
+            <div class="history-event-row">
+              <span class="history-event-badge">•</span>
+              <span class="history-event-desc"><strong>세종헬스케어</strong> 대전·충청 공식 대리점 계약 체결</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2008년 -->
+        <div class="history-milestone-card reveal">
+          <div class="history-year-col">
+            <div class="history-year-num">2008</div>
+            <span class="history-tag tag-found">탑메디칼 설립 · 파트너십</span>
+          </div>
+          <div class="history-events-col">
+            <div class="history-event-row">
+              <span class="history-event-badge">01.</span>
+              <span class="history-event-desc"><strong>탑메디칼 설립</strong> (외과 및 산부인과 수술 전문 의료기기 공급 개시)</span>
+            </div>
+            <div class="history-event-row">
+              <span class="history-event-badge">01.</span>
+              <span class="history-event-desc">독일 <strong>WISAP</strong> 대전·충청 공식 대리점 계약 체결</span>
+            </div>
+            <div class="history-event-row">
+              <span class="history-event-badge">01.</span>
+              <span class="history-event-desc">미국 <strong>CooperSurgical</strong> 대전·충청 공식 대리점 계약 체결</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ★ 오시는 길 ★ -->
+  <section class="section" id="location">
+    <div class="section-inner">
+      <div class="section-label">Location</div>
+      <h2 class="section-title">오시는 길</h2>
+      <div class="divider"></div>
+
+      <div class="location-container reveal">
+        <!-- 지도 영역 -->
+        <div class="location-map-box">
+          <iframe
+            src="https://maps.google.com/maps?q=충청남도+천안시+서북구+도원8길+38&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            allowfullscreen
+            loading="lazy"
+            title="준메디칼 주식회사 위치">
+          </iframe>
+        </div>
+
+        <!-- 교통 안내 카드 그리드 -->
+        <div class="location-cards-wrap">
+          <div class="loc-info-card">
+            <div class="loc-card-header">
+              <div class="loc-icon-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <h4 class="loc-card-title">본사 주소</h4>
+            </div>
+            <div class="loc-card-body">
+              <strong>충청남도 천안시 서북구 도원8길 38</strong><br>
+              402호 (성정동)<br>
+              <span style="font-size: 12.5px; color: var(--muted); display:inline-block; margin-top:4px;">(구 주소: 성정동 718-4)</span>
+            </div>
+          </div>
+
+          <div class="loc-info-card">
+            <div class="loc-card-header">
+              <div class="loc-icon-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <h4 class="loc-card-title">대표 연락처</h4>
+            </div>
+            <div class="loc-card-body">
+              <strong>Tel</strong> <a href="tel:041-522-9917">041-522-9917</a><br>
+              <strong>Fax</strong> 041-522-9918<br>
+              <strong>E-mail</strong> <a href="mailto:junmed14@naver.com">junmed14@naver.com</a>
+            </div>
+          </div>
+
+          <div class="loc-info-card">
+            <div class="loc-card-header">
+              <div class="loc-icon-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <h4 class="loc-card-title">업무 시간</h4>
+            </div>
+            <div class="loc-card-body">
+              <strong>평일 09:00 ~ 18:00</strong><br>
+              점심시간 12:00 ~ 13:00<br>
+              <span style="font-size: 12.5px; color: var(--muted);">(토·일·공휴일 휴무 / 긴급 상담 가능)</span>
+            </div>
+          </div>
+
+          <div class="loc-info-card">
+            <div class="loc-card-header">
+              <div class="loc-icon-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              </div>
+              <h4 class="loc-card-title">대중교통 & 내비</h4>
+            </div>
+            <div class="loc-card-body">
+              천안 버스터미널에서 차량 <strong>약 10분</strong><br>
+              KTX 천안아산역에서 차량 <strong>약 15분</strong><br>
+              <div class="map-btn-group" style="margin-top: 10px;">
+                <a href="https://map.naver.com/p/search/충청남도%20천안시%20서북구%20도원8길%2038"
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn-map-action btn-naver-map" style="padding: 7px 10px; font-size: 12.5px;">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M16.273 12.845L7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845z"/>
+                  </svg>
+                  네이버 지도 / 길찾기
+                </a>
+                <a href="https://map.kakao.com/link/to/준메디칼 주식회사,36.82294,127.13965"
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn-map-action btn-kakao-map" style="padding: 7px 10px; font-size: 12.5px;">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3c-5.52 0-10 3.58-10 8 0 2.82 1.83 5.3 4.6 6.7-.2.74-.75 2.68-.86 3.1-.14.5.18.5.38.36.16-.1 2.5-1.7 3.5-2.4.77.1 1.57.17 2.38.17 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
+                  </svg>
+                  카카오내비 연결
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ★ CTA 배너 (수정 금지) ★ -->
+<section class="cta-banner">
+  <h2>제품 문의 및 견적이 필요하신가요?</h2>
+  <p>병원·의료기관 담당자분께 빠르게 안내해 드립니다.</p>
+  <a href="contact.html" class="btn-primary">견적·문의하기</a>
+</section>
+
+<!-- ★ 푸터 ★ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-layout">
+      <div class="footer-left">
+        <div class="footer-name">준메디칼 주식회사 JUN MEDICAL Co., Ltd.</div>
+        <div class="footer-info">
+          <span>대표 이우진</span>
+          <span>충청남도 천안시 서북구 도원8길 38, 402호(성정동)</span><br>
+          <span>사업자등록번호 869-87-03464</span>
+          <span>의료기기판매업 신고번호 제2026-4490261-00002호</span><br>
+          <span>Tel 041-522-9917</span>
+          <span>Fax 041-522-9918</span>
+          <span>E-mail junmed14@naver.com</span>
+        </div>
+      </div>
+      <div class="footer-right">
+        <a href="index.html" class="footer-logo" aria-label="준메디칼 주식회사">
+          <div class="footer-logo-symbol">
+            <svg viewBox="0 0 36 36" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="18" cy="18" r="16" stroke="#0284c7" stroke-width="2.5"/>
+              <path d="M18 9V27M9 18H27" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="footer-logo-text">
+            <span class="footer-logo-ko">준 메 디 칼</span>
+            <span class="footer-logo-en">JUN MEDICAL Co., Ltd.</span>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 준메디칼 주식회사. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- 우측 하단 퀵 플로팅 상담/견적 바 & 카카오톡 채널 -->
+<div class="floating-quick-widget" id="floatingWidget">
+  <div class="floating-quick-popup" id="floatingPopup">
+    <div class="floating-quick-header">
+      빠른 상담 & 견적 안내
+      <span>09:00 ~ 18:00</span>
+    </div>
+    <div class="floating-quick-list">
+      <a href="tel:041-522-9917" class="floating-quick-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        전화 상담 (041-522-9917)
+      </a>
+      <a href="contact.html" class="floating-quick-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        온라인 견적 요청서
+      </a>
+      <a href="mailto:junmed14@naver.com" class="floating-quick-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg>
+        이메일 문의
+      </a>
+    </div>
+  </div>
+  <div class="floating-btn-group">
+    <a href="https://pf.kakao.com/_xfNtxmG/chat" target="_blank" rel="noopener noreferrer" class="floating-kakao-btn" aria-label="카카오톡 1:1 상담" title="카카오톡 1:1 상담">
+      <span class="floating-tooltip">카카오톡 상담</span>
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+        <path d="M12 3c-5.52 0-10 3.58-10 8 0 2.87 1.89 5.38 4.73 6.75l-.96 3.55a.5.5 0 0 0 .73.56l3.81-2.47c.56.07 1.13.11 1.69.11 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
+      </svg>
+    </a>
+    <button type="button" class="floating-quick-btn" onclick="toggleFloatingPopup()" aria-label="빠른 상담 문의" title="빠른 상담 및 견적">
+      <span class="floating-tooltip">빠른 견적·문의</span>
+      <span class="btn-badge"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    </button>
+    <button type="button" class="floating-top-btn" id="scrollTopBtn" onclick="scrollToTop()" aria-label="상단으로 이동" title="상단으로">
+      <span class="floating-tooltip">상단으로</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+      <span class="top-text">TOP</span>
+    </button>
+  </div>
+</div>
+
+<script>
+function toggleNav(){document.getElementById('siteNav').classList.toggle('open');}
+function toggleFloatingPopup(){
+  const popup = document.getElementById('floatingPopup');
+  popup.classList.toggle('open');
+}
+function scrollToTop(){
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// 스크롤 시 '상단으로' 버튼 표시/숨김 제어
+window.addEventListener('scroll', () => {
+  const topBtn = document.getElementById('scrollTopBtn');
+  if (topBtn) {
+    if (window.scrollY > 200) {
+      topBtn.classList.add('visible');
+    } else {
+      topBtn.classList.remove('visible');
+    }
+  }
+}, { passive: true });
+
+// 빠른 견적·문의 아이콘 마우스 호버 시 팝업 열기/닫기
+document.addEventListener('DOMContentLoaded', () => {
+  const popup = document.getElementById('floatingPopup');
+  const quickBtn = document.querySelector('.floating-quick-btn');
+
+  if (popup && quickBtn) {
+    let hideTimer;
+    const show = () => {
+      clearTimeout(hideTimer);
+      popup.classList.add('show');
+    };
+    const hide = () => {
+      hideTimer = setTimeout(() => {
+        popup.classList.remove('show');
+      }, 150);
+    };
+
+    quickBtn.addEventListener('mouseenter', show);
+    quickBtn.addEventListener('mouseleave', hide);
+    popup.addEventListener('mouseenter', show);
+    popup.addEventListener('mouseleave', hide);
+  }
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  reveals.forEach(el => observer.observe(el));
+});
+</script>
+<script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>
+<script type="text/javascript">
+if(!wcs_add) var wcs_add = {};
+wcs_add["wa"] = "3cd160a8a16168";
+if(window.wcs) {
+  wcs_do();
+}
+</script>
+</body>
+</html>

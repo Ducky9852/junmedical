@@ -1,0 +1,730 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>파트너 브랜드 | 준메디칼 주식회사</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── brands.html 전용 스타일 ── */
+    .brand-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .brand-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 220px 1fr 280px;
+      overflow: hidden;
+      transition: all .25s ease;
+      align-items: stretch;
+      scroll-margin-top: 100px;
+    }
+    .brand-card:target {
+      border-color: var(--sky);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.25), var(--shadow-hover);
+      animation: highlightTarget 1.2s ease;
+    }
+    @keyframes highlightTarget {
+      0% { transform: translateY(-4px); border-color: var(--sky); box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.35), var(--shadow-hover); }
+      100% { transform: translateY(0); }
+    }
+    .brand-card:hover {
+      box-shadow: var(--shadow-hover);
+      border-color: #cbd5e1;
+      transform: translateY(-3px);
+    }
+
+    .brand-logo-wrap {
+      background: var(--bg);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 24px;
+      gap: 12px;
+    }
+    .brand-logo-wrap img {
+      max-width: 150px;
+      max-height: 80px;
+      object-fit: contain;
+    }
+    .brand-logo-text {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+      text-align: center;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    .brand-country {
+      font-size: 12px;
+      color: var(--sub);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .flag-icon {
+      width: 1.25em; height: 0.9em; vertical-align: -0.1em;
+      margin-right: 4px; border-radius: 2px;
+      box-shadow: 0 0 0 1px rgba(0,0,0,.08);
+      display: inline-block;
+    }
+
+    .brand-info {
+      padding: 32px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .brand-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .brand-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--sky);
+      background: var(--sky-subtle);
+      padding: 3px 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--sky-light);
+    }
+    .brand-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .brand-name-sub {
+      font-size: 13.5px;
+      color: var(--sub);
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+    .brand-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 8px 0 14px;
+    }
+    .brand-desc {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+    .brand-products {
+      list-style: none;
+      margin-bottom: 20px;
+    }
+    .brand-products li {
+      font-size: 13.5px;
+      color: var(--sub);
+      padding: 4px 0;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .brand-products li::before {
+      content: "•";
+      color: var(--sky);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .btn-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--navy);
+      color: var(--white);
+      padding: 10px 20px;
+      border-radius: var(--radius-full);
+      font-size: 13.5px;
+      font-weight: 600;
+      width: fit-content;
+      text-decoration: none;
+      transition: all .2s ease;
+    }
+    .btn-brand:hover {
+      background: var(--sky);
+      color: var(--white);
+      transform: translateY(-1px);
+    }
+
+    /* ── 제품 비주얼 쇼케이스 ── */
+    .brand-product-preview {
+      background: #f8fafc;
+      border-left: 1px solid var(--border);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.2s ease;
+    }
+    .brand-product-preview:hover {
+      background: #f1f5f9;
+      text-decoration: none;
+    }
+    .brand-product-badge {
+      font-size: 11.5px;
+      color: var(--sky);
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .brand-product-img-box {
+      width: 100%;
+      height: 170px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(15, 39, 74, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .brand-product-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .brand-card:hover .brand-product-img-box img {
+      transform: scale(1.05);
+    }
+    .brand-product-caption {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      text-align: center;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .brand-product-caption svg {
+      width: 13px;
+      height: 13px;
+      color: var(--sky);
+      transition: transform 0.2s ease;
+    }
+    .brand-product-preview:hover .brand-product-caption svg {
+      transform: translateX(3px);
+    }
+
+    @media (max-width: 992px) {
+      .brand-card {
+        grid-template-columns: 200px 1fr;
+      }
+      .brand-product-preview {
+        grid-column: 1 / -1;
+        border-left: none;
+        border-top: 1px solid var(--border);
+        padding: 20px;
+      }
+      .brand-product-img-box {
+        max-width: 380px;
+        height: 180px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .brand-card {
+        grid-template-columns: 1fr;
+      }
+      .brand-logo-wrap {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 24px;
+      }
+      .brand-info {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ★ 헤더 (모든 페이지 동일 — 수정 금지) ★ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-ko">준 메 디 칼</span>
+      <span class="logo-en">JUN MEDICAL Co., Ltd.</span>
+    </a>
+    <button class="nav-toggle" onclick="toggleNav()" aria-label="메뉴">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="site-nav" id="siteNav">
+      <li>
+        <a href="about.html">회사소개</a>
+        <ul class="dropdown">
+          <li><a href="about.html#greeting">인사말</a></li>
+          <li><a href="about.html#history">연혁</a></li>
+          <li><a href="about.html#location">오시는 길</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="products.html">취급제품</a>
+        <ul class="dropdown">
+          <li><a href="products-laparoscopy.html">복강경 수술기구</a></li>
+          <li><a href="products-drape.html">수술포·멸균포</a></li>
+          <li><a href="products-dvt.html">DVT 예방장비</a></li>
+          <li><a href="products-sitzbath.html">좌욕온수 세정기</a></li>
+          <li><a href="products-etc.html">기타 의료소모품</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="brands.html">파트너 브랜드</a>
+        <ul class="dropdown">
+          <li><a href="brands.html#wisap">WISAP (독일)</a></li>
+          <li><a href="brands.html#coopersurgical">CooperSurgical (미국)</a></li>
+          <li><a href="brands.html#sejong">세종헬스케어</a></li>
+          <li><a href="brands.html#mb2020">MB2020</a></li>
+          <li><a href="brands.html#bowon">보원테크</a></li>
+        </ul>
+      </li>
+      <li><a href="careers.html">인재채용</a></li>
+      <li><a href="contact.html" class="btn-inquiry">견적·문의</a></li>
+      <li>
+        <a href="mall.html" target="_blank" rel="noopener noreferrer" class="btn-shop">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span>온라인몰</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+  <!-- ★ 히어로 ★ -->
+  <section class="hero">
+    <!-- ============================
+      ✏️ 수정 구역 1: 히어로 제목·설명
+      ============================ -->
+    <h1>파트너 브랜드</h1>
+    <p>준메디칼이 공식 취급하는 국내·해외 브랜드를 소개합니다.<br>
+       신뢰할 수 있는 파트너와 함께 최고의 제품을 공급합니다.</p>
+  </section>
+
+  <!-- 서브 네비게이션 바 -->
+  <div class="sub-nav-bar">
+    <div class="sub-nav-inner">
+      <ul class="sub-depth-tabs">
+        <li class="active"><a href="brands.html">전체 브랜드</a></li>
+        <li><a href="#wisap">WISAP (독일)</a></li>
+        <li><a href="#coopersurgical">CooperSurgical (미국)</a></li>
+        <li><a href="#sejong">세종헬스케어 (한국)</a></li>
+        <li><a href="#mb2020">MB2020 (한국)</a></li>
+        <li><a href="#bowon">보원테크 (한국)</a></li>
+      </ul>
+      <div class="breadcrumbs">
+        <a href="index.html">홈</a>
+        <span>파트너 브랜드</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ★ 브랜드 목록 ★ -->
+  <section class="section bg-gray">
+    <div class="section-inner">
+
+      <div class="section-label">Our Partners</div>
+      <h2 class="section-title">파트너 브랜드</h2>
+      <div class="divider"></div>
+
+      <!-- ============================
+        ✏️ 수정 구역 2: 브랜드 카드 목록
+        브랜드 추가 시 아래 .brand-card 블록을 복사해서 붙여넣기
+        ============================ -->
+      <div class="brand-list">
+
+        <!-- ── 브랜드 1: WISAP ── -->
+        <div class="brand-card" id="wisap">
+          <div class="brand-logo-wrap">
+            <img src="images/brand-wisap.png" alt="WISAP Laparoscopy 로고" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="brand-logo-text" style="display:none;">WISAP</div>
+            <div class="brand-country"><svg class="flag-icon" viewBox="0 0 5 3" xmlns="http://www.w3.org/2000/svg"><rect width="5" height="1" y="0" fill="#000000"/><rect width="5" height="1" y="1" fill="#DD0000"/><rect width="5" height="1" y="2" fill="#FFCE00"/></svg> Germany</div>
+          </div>
+          <div class="brand-info">
+            <div class="brand-tags">
+              <span class="brand-tag">복강경 수술기구</span>
+              <span class="brand-tag">Laparoscopy</span>
+            </div>
+            <div class="brand-name">WISAP Laparoscopy</div>
+            <div class="brand-name-sub">WISAP Medical Technology GmbH · 독일</div>
+            <hr class="brand-divider">
+            <p class="brand-desc">
+              40년 이상의 임상 노하우를 바탕으로 정밀한 복강경 수술기구를 제공하는 독일 전문 브랜드입니다.
+              유럽 CE 인증을 획득한 고품질 제품으로 전 세계 의료기관에서 신뢰받고 있습니다.
+            </p>
+            <ul class="brand-products">
+              <li>복강경 수술용 트로카 및 캐뉼라</li>
+              <li>겸자·가위·니들홀더 등 복강경 기구류</li>
+              <li>초음파 절삭·지혈 장비</li>
+            </ul>
+            <a href="products-laparoscopy.html" class="btn-brand">제품 상세 보기 →</a>
+          </div>
+          <a href="products-laparoscopy.html" class="brand-product-preview" title="WISAP 복강경 수술기구 제품 보기">
+            <div class="brand-product-badge">대표 제품 라인업</div>
+            <div class="brand-product-img-box">
+              <img src="images/복강경수술기구_이미지.jpg" alt="WISAP 복강경 수술기구">
+            </div>
+            <div class="brand-product-caption">
+              정밀 복강경 기구 세트
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        </div>
+
+        <!-- ── 브랜드 2: CooperSurgical ── -->
+        <div class="brand-card" id="coopersurgical">
+          <div class="brand-logo-wrap">
+            <img src="images/brand-coopersurgical.png" alt="CooperSurgical 로고" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="brand-logo-text" style="display:none;">Cooper<br>Surgical</div>
+            <div class="brand-country"><svg class="flag-icon" viewBox="0 0 19 10" xmlns="http://www.w3.org/2000/svg"><rect width="19" height="10" fill="#B22234"/><g fill="#ffffff"><rect y="0.77" width="19" height="0.77"/><rect y="2.31" width="19" height="0.77"/><rect y="3.85" width="19" height="0.77"/><rect y="5.38" width="19" height="0.77"/><rect y="6.92" width="19" height="0.77"/><rect y="8.46" width="19" height="0.77"/></g><rect width="7.6" height="5.38" fill="#3C3B6E"/><g fill="#ffffff"><circle cx="1.2" cy="1.1" r="0.35"/><circle cx="2.6" cy="1.1" r="0.35"/><circle cx="4" cy="1.1" r="0.35"/><circle cx="5.4" cy="1.1" r="0.35"/><circle cx="6.8" cy="1.1" r="0.35"/><circle cx="1.9" cy="2.2" r="0.35"/><circle cx="3.3" cy="2.2" r="0.35"/><circle cx="4.7" cy="2.2" r="0.35"/><circle cx="6.1" cy="2.2" r="0.35"/><circle cx="1.2" cy="3.3" r="0.35"/><circle cx="2.6" cy="3.3" r="0.35"/><circle cx="4" cy="3.3" r="0.35"/><circle cx="5.4" cy="3.3" r="0.35"/><circle cx="6.8" cy="3.3" r="0.35"/><circle cx="1.9" cy="4.4" r="0.35"/><circle cx="3.3" cy="4.4" r="0.35"/><circle cx="4.7" cy="4.4" r="0.35"/><circle cx="6.1" cy="4.4" r="0.35"/></g></svg> USA</div>
+          </div>
+          <div class="brand-info">
+            <div class="brand-tags">
+              <span class="brand-tag">복강경 수술기구</span>
+              <span class="brand-tag">여성 건강</span>
+            </div>
+            <div class="brand-name">CooperSurgical</div>
+            <div class="brand-name-sub">CooperSurgical, Inc. · 미국</div>
+            <hr class="brand-divider">
+            <p class="brand-desc">
+              여성 건강 분야에 특화된 미국의 글로벌 의료기기 기업입니다.
+              복강경 자궁 수술 분야의 혁신적인 제품으로 전 세계 산부인과 수술의 표준을 선도하고 있습니다.
+            </p>
+            <ul class="brand-products">
+              <li>RUMI® II System — 고급 자궁 조작 시스템</li>
+              <li>Koh-Efficient™ — TLH 전용 질원개 절개 보조 장치</li>
+              <li>복강경 부인과 수술 관련 소모품</li>
+            </ul>
+            <a href="product-rumi2.html" class="btn-brand">제품 상세 보기 →</a>
+          </div>
+          <a href="product-rumi2.html" class="brand-product-preview" title="CooperSurgical RUMI II 제품 보기">
+            <div class="brand-product-badge">대표 제품 라인업</div>
+            <div class="brand-product-img-box">
+              <img src="images/rumi-ii.jpg" alt="CooperSurgical RUMI II 시스템">
+            </div>
+            <div class="brand-product-caption">
+              RUMI® II 자궁 조작기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        </div>
+
+        <!-- ── 브랜드 3: 세종헬스케어 ── -->
+        <div class="brand-card" id="sejong">
+          <div class="brand-logo-wrap">
+            <img src="images/brand-sejong.png" alt="세종헬스케어 로고" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="brand-logo-text" style="display:none;">세종<br>헬스케어</div>
+            <div class="brand-country"><svg class="flag-icon" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg"><rect width="30" height="20" fill="#ffffff"/><g transform="translate(15,10)"><circle r="5" fill="#C60C30"/><path d="M0,-5 A2.5,2.5 0 0,0 0,0 A2.5,2.5 0 0,1 0,5 A5,5 0 0,1 0,-5 Z" fill="#003478"/></g><g fill="#000000"><rect x="3.5" y="2.3" width="5.5" height="0.9"/><rect x="3.5" y="3.9" width="5.5" height="0.9"/><rect x="3.5" y="5.5" width="5.5" height="0.9"/><rect x="21" y="12.6" width="2.2" height="0.9"/><rect x="24.3" y="12.6" width="2.2" height="0.9"/><rect x="21" y="14.2" width="2.2" height="0.9"/><rect x="24.3" y="14.2" width="2.2" height="0.9"/><rect x="21" y="15.8" width="2.2" height="0.9"/><rect x="24.3" y="15.8" width="2.2" height="0.9"/><rect x="3.5" y="12.6" width="5.5" height="0.9"/><rect x="3.5" y="14.2" width="2.2" height="0.9"/><rect x="6.8" y="14.2" width="2.2" height="0.9"/><rect x="3.5" y="15.8" width="5.5" height="0.9"/><rect x="21" y="2.3" width="2.2" height="0.9"/><rect x="24.3" y="2.3" width="2.2" height="0.9"/><rect x="21" y="3.9" width="5.5" height="0.9"/><rect x="21" y="5.5" width="2.2" height="0.9"/><rect x="24.3" y="5.5" width="2.2" height="0.9"/></g></svg> Korea</div>
+          </div>
+          <div class="brand-info">
+            <div class="brand-tags">
+              <span class="brand-tag">수술포·멸균포</span>
+              <span class="brand-tag">Surgical Drape</span>
+            </div>
+            <div class="brand-name">세종헬스케어</div>
+            <div class="brand-name-sub">SEJONG HEALTH CARE · 한국</div>
+            <hr class="brand-divider">
+            <p class="brand-desc">
+              국내 수술포·멸균포 전문 제조사로, 병원 현장의 다양한 요구에 맞춘 제품을 안정적으로 공급합니다.
+              엄격한 품질관리와 신속한 납기로 전국 의료기관에서 신뢰받고 있습니다.
+            </p>
+            <ul class="brand-products">
+              <li>수술부위별 맞춤형 수술포 (Surgical Drape)</li>
+              <li>의료기기·기구 멸균 포장재</li>
+              <li>일회용 수술가운·마스크·커버류</li>
+            </ul>
+            <a href="products-drape.html" class="btn-brand">제품 상세 보기 →</a>
+          </div>
+          <a href="products-drape.html" class="brand-product-preview" title="세종헬스케어 수술포 및 멸균포 제품 보기">
+            <div class="brand-product-badge">대표 제품 라인업</div>
+            <div class="brand-product-img-box">
+              <img src="images/수술포멸균포_이미지.png" alt="세종헬스케어 수술포 및 멸균포">
+            </div>
+            <div class="brand-product-caption">
+              맞춤 수술포·멸균 포장재
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        </div>
+
+        <!-- ── 브랜드 4: MB2020 ── -->
+        <div class="brand-card" id="mb2020">
+          <div class="brand-logo-wrap">
+            <img src="images/brand-mb2020.png" alt="MB2020 로고" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="brand-logo-text" style="display:none;">MB2020</div>
+            <div class="brand-country"><svg class="flag-icon" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg"><rect width="30" height="20" fill="#ffffff"/><g transform="translate(15,10)"><circle r="5" fill="#C60C30"/><path d="M0,-5 A2.5,2.5 0 0,0 0,0 A2.5,2.5 0 0,1 0,5 A5,5 0 0,1 0,-5 Z" fill="#003478"/></g><g fill="#000000"><rect x="3.5" y="2.3" width="5.5" height="0.9"/><rect x="3.5" y="3.9" width="5.5" height="0.9"/><rect x="3.5" y="5.5" width="5.5" height="0.9"/><rect x="21" y="12.6" width="2.2" height="0.9"/><rect x="24.3" y="12.6" width="2.2" height="0.9"/><rect x="21" y="14.2" width="2.2" height="0.9"/><rect x="24.3" y="14.2" width="2.2" height="0.9"/><rect x="21" y="15.8" width="2.2" height="0.9"/><rect x="24.3" y="15.8" width="2.2" height="0.9"/><rect x="3.5" y="12.6" width="5.5" height="0.9"/><rect x="3.5" y="14.2" width="2.2" height="0.9"/><rect x="6.8" y="14.2" width="2.2" height="0.9"/><rect x="3.5" y="15.8" width="5.5" height="0.9"/><rect x="21" y="2.3" width="2.2" height="0.9"/><rect x="24.3" y="2.3" width="2.2" height="0.9"/><rect x="21" y="3.9" width="5.5" height="0.9"/><rect x="21" y="5.5" width="2.2" height="0.9"/><rect x="24.3" y="5.5" width="2.2" height="0.9"/></g></svg> Korea</div>
+          </div>
+          <div class="brand-info">
+            <div class="brand-tags">
+              <span class="brand-tag">DVT 예방장비</span>
+              <span class="brand-tag">혈전 예방</span>
+            </div>
+            <div class="brand-name">MB2020</div>
+            <div class="brand-name-sub">DVT 예방장비 전문 브랜드 · 한국</div>
+            <hr class="brand-divider">
+            <p class="brand-desc">
+              심부정맥혈전증(DVT) 예방에 특화된 의료장비 브랜드입니다.
+              수술 전후 혈전 예방을 위한 간헐적 공기 압박 장치(IPC)를 공급하며,
+              환자 안전과 수술 후 회복에 기여합니다.
+            </p>
+            <ul class="brand-products">
+              <li>간헐적 공기 압박 장치 (IPC Device)</li>
+              <li>DVT 예방용 압박 스타킹·슬리브</li>
+              <li>장기 수술·중환자실 전용 모델</li>
+            </ul>
+            <a href="products-dvt.html" class="btn-brand">제품 상세 보기 →</a>
+          </div>
+          <a href="products-dvt.html" class="brand-product-preview" title="MB2020 DVT 예방장비 제품 보기">
+            <div class="brand-product-badge">대표 제품 라인업</div>
+            <div class="brand-product-img-box">
+              <img src="images/DVT예방장비_이미지.jpg" alt="MB2020 DVT 예방장비">
+            </div>
+            <div class="brand-product-caption">
+              DVT 공기압박 치료 장치
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        </div>
+
+        <!-- ── 브랜드 5: 보원테크 ── -->
+        <div class="brand-card" id="bowon">
+          <div class="brand-logo-wrap">
+            <img src="images/brand-bowon.png" alt="보원테크 로고" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="brand-logo-text" style="display:none;">보원테크</div>
+            <div class="brand-country"><svg class="flag-icon" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg"><rect width="30" height="20" fill="#ffffff"/><g transform="translate(15,10)"><circle r="5" fill="#C60C30"/><path d="M0,-5 A2.5,2.5 0 0,0 0,0 A2.5,2.5 0 0,1 0,5 A5,5 0 0,1 0,-5 Z" fill="#003478"/></g><g fill="#000000"><rect x="3.5" y="2.3" width="5.5" height="0.9"/><rect x="3.5" y="3.9" width="5.5" height="0.9"/><rect x="3.5" y="5.5" width="5.5" height="0.9"/><rect x="21" y="12.6" width="2.2" height="0.9"/><rect x="24.3" y="12.6" width="2.2" height="0.9"/><rect x="21" y="14.2" width="2.2" height="0.9"/><rect x="24.3" y="14.2" width="2.2" height="0.9"/><rect x="21" y="15.8" width="2.2" height="0.9"/><rect x="24.3" y="15.8" width="2.2" height="0.9"/><rect x="3.5" y="12.6" width="5.5" height="0.9"/><rect x="3.5" y="14.2" width="2.2" height="0.9"/><rect x="6.8" y="14.2" width="2.2" height="0.9"/><rect x="3.5" y="15.8" width="5.5" height="0.9"/><rect x="21" y="2.3" width="2.2" height="0.9"/><rect x="24.3" y="2.3" width="2.2" height="0.9"/><rect x="21" y="3.9" width="5.5" height="0.9"/><rect x="21" y="5.5" width="2.2" height="0.9"/><rect x="24.3" y="5.5" width="2.2" height="0.9"/></g></svg> Korea</div>
+          </div>
+          <div class="brand-info">
+            <div class="brand-tags">
+              <span class="brand-tag">산모 전용 좌욕·온수세정기</span>
+              <span class="brand-tag">산후조리원 표준</span>
+              <span class="brand-tag">온수세정·좌욕</span>
+            </div>
+            <div class="brand-name">보원테크 (BOWON TECH)</div>
+            <div class="brand-name-sub">보원테크 · 한국 (준메디칼 2012년 대전·충청 공식 대리점 체결)</div>
+            <hr class="brand-divider">
+            <p class="brand-desc">
+              산모 전용 좌욕·온수세정기 전문 제조기업입니다.
+              전국 400여 개 이상의 산부인과 병의원 및 산후조리원에 공기방울 온수좌욕, 저자극 온수세정, 온열 시트, 원적외선 온풍건조 올인원 시스템을 안정적으로 공급하고 있습니다.
+            </p>
+            <ul class="brand-products">
+              <li>산모 전용 좌욕·온수세정기 (일체형 고정식 시스템)</li>
+            </ul>
+            <a href="products-sitzbath.html" class="btn-brand">제품 상세 보기 →</a>
+          </div>
+          <a href="products-sitzbath.html" class="brand-product-preview" title="보원테크 산모 전용 좌욕·온수세정기 제품 보기">
+            <div class="brand-product-badge">대표 제품 라인업</div>
+            <div class="brand-product-img-box">
+              <img src="images/bowon-sitz-01.jpg" alt="보원테크 산모 전용 좌욕·온수세정기">
+            </div>
+            <div class="brand-product-caption">
+              산모 전용 좌욕·온수세정기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        </div>
+
+      </div><!-- /brand-list -->
+    </div>
+  </section>
+
+  <!-- ★ 파트너십 안내 섹션 ★ -->
+  <section class="section">
+    <div class="section-inner" style="text-align: center;">
+      <!-- ============================
+        ✏️ 수정 구역 3: 파트너십 안내 문구
+        ============================ -->
+      <div class="section-label">Partnership</div>
+      <h2 class="section-title">새로운 브랜드 도입 문의</h2>
+      <div class="divider" style="margin: 12px auto 24px;"></div>
+      <p class="section-desc" style="margin: 0 auto 32px;">
+        취급 브랜드 외에도 병원·의료기관에서 필요로 하는 제품이 있으시면 언제든지 문의해 주세요.<br>
+        준메디칼은 지속적으로 파트너 브랜드를 확대해 나가고 있습니다.
+      </p>
+      <a href="contact.html" class="btn-primary">견적·문의하기</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ★ CTA 배너 (모든 페이지 동일 — 수정 금지) ★ -->
+<section class="cta-banner">
+  <h2>제품 문의 및 견적이 필요하신가요?</h2>
+  <p>병원·의료기관 담당자분께 빠르게 안내해 드립니다.</p>
+  <a href="contact.html" class="btn-primary">견적·문의하기</a>
+</section>
+
+<!-- ★ 푸터 ★ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-layout">
+      <div class="footer-left">
+        <div class="footer-name">준메디칼 주식회사 JUN MEDICAL Co., Ltd.</div>
+        <div class="footer-info">
+          <span>대표 이우진</span>
+          <span>충청남도 천안시 서북구 도원8길 38, 402호(성정동)</span><br>
+          <span>사업자등록번호 869-87-03464</span>
+          <span>의료기기판매업 신고번호 제2026-4490261-00002호</span><br>
+          <span>Tel 041-522-9917</span>
+          <span>Fax 041-522-9918</span>
+          <span>E-mail junmed14@naver.com</span>
+        </div>
+      </div>
+      <div class="footer-right">
+        <a href="index.html" class="footer-logo" aria-label="준메디칼 주식회사">
+          <div class="footer-logo-symbol">
+            <svg viewBox="0 0 36 36" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="18" cy="18" r="16" stroke="#0284c7" stroke-width="2.5"/>
+              <path d="M18 9V27M9 18H27" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="footer-logo-text">
+            <span class="footer-logo-ko">준 메 디 칼</span>
+            <span class="footer-logo-en">JUN MEDICAL Co., Ltd.</span>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 준메디칼 주식회사. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- 우측 하단 퀵 플로팅 상담/견적 바 & 카카오톡 채널 -->
+<div class="floating-quick-widget" id="floatingWidget">
+  <div class="floating-quick-popup" id="floatingPopup">
+    <div class="floating-quick-header">
+      빠른 상담 & 견적 안내
+      <span>09:00 ~ 18:00</span>
+    </div>
+    <div class="floating-quick-list">
+      <a href="tel:041-522-9917" class="floating-quick-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        전화 상담 (041-522-9917)
+      </a>
+      <a href="contact.html" class="floating-quick-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        온라인 견적 요청서
+      </a>
+      <a href="mailto:junmed14@naver.com" class="floating-quick-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg>
+        이메일 문의
+      </a>
+    </div>
+  </div>
+  <div class="floating-btn-group">
+    <a href="https://pf.kakao.com/_xfNtxmG/chat" target="_blank" rel="noopener noreferrer" class="floating-kakao-btn" aria-label="카카오톡 1:1 상담" title="카카오톡 1:1 상담">
+      <span class="floating-tooltip">카카오톡 상담</span>
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+        <path d="M12 3c-5.52 0-10 3.58-10 8 0 2.87 1.89 5.38 4.73 6.75l-.96 3.55a.5.5 0 0 0 .73.56l3.81-2.47c.56.07 1.13.11 1.69.11 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
+      </svg>
+    </a>
+    <button type="button" class="floating-quick-btn" onclick="toggleFloatingPopup()" aria-label="빠른 상담 문의" title="빠른 상담 및 견적">
+      <span class="floating-tooltip">빠른 견적·문의</span>
+      <span class="btn-badge"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    </button>
+    <button type="button" class="floating-top-btn" id="scrollTopBtn" onclick="scrollToTop()" aria-label="상단으로 이동" title="상단으로">
+      <span class="floating-tooltip">상단으로</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+      <span class="top-text">TOP</span>
+    </button>
+  </div>
+</div>
+
+<script>
+function toggleNav() {
+  document.getElementById('siteNav').classList.toggle('open');
+}
+function toggleFloatingPopup(){
+  const popup = document.getElementById('floatingPopup');
+  popup.classList.toggle('open');
+}
+function scrollToTop(){
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// 스크롤 시 '상단으로' 버튼 표시/숨김 제어
+window.addEventListener('scroll', () => {
+  const topBtn = document.getElementById('scrollTopBtn');
+  if (topBtn) {
+    if (window.scrollY > 200) {
+      topBtn.classList.add('visible');
+    } else {
+      topBtn.classList.remove('visible');
+    }
+  }
+}, { passive: true });
+
+// 빠른 견적·문의 아이콘 마우스 호버 시 팝업 열기/닫기
+document.addEventListener('DOMContentLoaded', () => {
+  const popup = document.getElementById('floatingPopup');
+  const quickBtn = document.querySelector('.floating-quick-btn');
+
+  if (popup && quickBtn) {
+    let hideTimer;
+    const show = () => {
+      clearTimeout(hideTimer);
+      popup.classList.add('show');
+    };
+    const hide = () => {
+      hideTimer = setTimeout(() => {
+        popup.classList.remove('show');
+      }, 150);
+    };
+
+    quickBtn.addEventListener('mouseenter', show);
+    quickBtn.addEventListener('mouseleave', hide);
+    popup.addEventListener('mouseenter', show);
+    popup.addEventListener('mouseleave', hide);
+  }
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  reveals.forEach(el => observer.observe(el));
+});
+</script>
+<script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>
+<script type="text/javascript">
+if(!wcs_add) var wcs_add = {};
+wcs_add["wa"] = "3cd160a8a16168";
+if(window.wcs) {
+  wcs_do();
+}
+</script>
+</body>
+</html>

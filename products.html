@@ -1,0 +1,310 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>취급제품 | 준메디칼 주식회사</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ★ 공통 헤더 영역 (수정 금지) ★ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-ko">준 메 디 칼</span>
+      <span class="logo-en">JUN MEDICAL Co., Ltd.</span>
+    </a>
+    <button class="nav-toggle" onclick="toggleNav()" aria-label="메뉴">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="site-nav" id="siteNav">
+      <li>
+        <a href="about.html">회사소개</a>
+        <ul class="dropdown">
+          <li><a href="about.html#greeting">인사말</a></li>
+          <li><a href="about.html#history">연혁</a></li>
+          <li><a href="about.html#location">오시는 길</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="products.html">취급제품</a>
+        <ul class="dropdown">
+          <li><a href="products-laparoscopy.html">복강경 수술기구</a></li>
+          <li><a href="products-drape.html">수술포·멸균포</a></li>
+          <li><a href="products-dvt.html">DVT 예방장비</a></li>
+          <li><a href="products-sitzbath.html">좌욕온수 세정기</a></li>
+          <li><a href="products-etc.html">기타 의료소모품</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="brands.html">파트너 브랜드</a>
+        <ul class="dropdown">
+          <li><a href="brands.html#wisap">WISAP (독일)</a></li>
+          <li><a href="brands.html#coopersurgical">CooperSurgical (미국)</a></li>
+          <li><a href="brands.html#sejong">세종헬스케어</a></li>
+          <li><a href="brands.html#mb2020">MB2020</a></li>
+          <li><a href="brands.html#bowon">보원테크</a></li>
+        </ul>
+      </li>
+      <li><a href="careers.html">인재채용</a></li>
+      <li><a href="contact.html" class="btn-inquiry">견적·문의</a></li>
+      <li>
+        <a href="mall.html" target="_blank" rel="noopener noreferrer" class="btn-shop">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span>온라인몰</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+  <!-- ✏️ 수정 구역 2: 서브페이지 히어로 영역 -->
+  <section class="hero">
+    <h1>취급제품</h1>
+    <p>준메디칼 주식회사는 엄격한 글로벌 규격을 충족하는 우수한 수술 기구 및 최고 품질의 메디컬 소모품을 엄선하여 의료기관에 공급합니다.</p>
+  </section>
+
+  <!-- 서브 네비게이션 바 -->
+  <div class="sub-nav-bar">
+    <div class="sub-nav-inner">
+      <ul class="sub-depth-tabs">
+        <li class="active"><a href="products.html">전체 카테고리</a></li>
+        <li><a href="products-laparoscopy.html">복강경 수술기구</a></li>
+        <li><a href="products-drape.html">수술포·멸균포</a></li>
+        <li><a href="products-dvt.html">DVT 예방장비</a></li>
+        <li><a href="products-sitzbath.html">좌욕온수 세정기</a></li>
+        <li><a href="products-etc.html">기타 의료소모품</a></li>
+      </ul>
+      <div class="breadcrumbs">
+        <a href="index.html">홈</a>
+        <span>취급제품</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✏️ 수정 구역 3: 취급제품 카테고리 그리드 영역 -->
+  <section class="section bg-gray">
+    <div class="section-inner">
+      <div style="text-align: center; margin-bottom: 48px;">
+        <div class="section-label">Categories</div>
+        <h2 class="section-title">제품 카테고리</h2>
+        <div class="divider" style="margin: 12px auto 20px;"></div>
+        <p class="section-desc" style="margin: 0 auto;">각 카테고리를 선택하시면 상세 제품 라인업과 세부 정보를 확인하실 수 있습니다.</p>
+      </div>
+      
+      <div class="category-grid">
+        
+        <!-- 카테고리 1: 복강경 수술기구 -->
+        <a href="products-laparoscopy.html" class="category-card reveal">
+          <div class="category-img-wrap">
+            <img src="images/복강경수술기구_이미지.jpg" alt="복강경 수술기구">
+          </div>
+          <h3>복강경 수술기구</h3>
+          <p>WISAP·CooperSurgical의 정밀 복강경 기구. 트로카, 겸자, 자궁 조작기 등 다양한 품목을 공급합니다.</p>
+          <span class="category-link">제품 상세 보기 →</span>
+        </a>
+
+        <!-- 카테고리 2: 수술포·멸균포 -->
+        <a href="products-drape.html" class="category-card reveal">
+          <div class="category-img-wrap">
+            <img src="images/수술포멸균포_이미지.png" alt="수술포·멸균포">
+          </div>
+          <h3>수술포·멸균포</h3>
+          <p>세종헬스케어의 수술 부위별 맞춤 수술포와 의료기기 멸균 포장재를 안정적으로 공급합니다.</p>
+          <span class="category-link">제품 상세 보기 →</span>
+        </a>
+
+        <!-- 카테고리 3: DVT 예방장비 -->
+        <a href="products-dvt.html" class="category-card reveal">
+          <div class="category-img-wrap">
+            <img src="images/DVT예방장비_이미지.jpg" alt="DVT 예방장비">
+          </div>
+          <h3>DVT 예방장비</h3>
+          <p>MB2020의 간헐적 공기 압박 장치(IPC)로 수술 전후 심부정맥혈전증을 예방합니다.</p>
+          <span class="category-link">제품 상세 보기 →</span>
+        </a>
+
+        <!-- 카테고리 4: 좌욕온수 세정기 -->
+        <a href="products-sitzbath.html" class="category-card reveal">
+          <div class="category-img-wrap">
+            <img src="images/bowon-sitz-01.jpg" alt="좌욕온수 세정기">
+          </div>
+          <h3>좌욕온수 세정기</h3>
+          <p>보원테크의 산모 전용 온수세정·공기방울 좌욕·원적외선 온풍건조 3-in-1 케어 시스템입니다.</p>
+          <span class="category-link">제품 상세 보기 →</span>
+        </a>
+
+        <!-- 카테고리 5: 기타 의료소모품 -->
+        <a href="products-etc.html" class="category-card reveal">
+          <div class="category-img-wrap">
+            <img src="images/기타의료소모품_이미지.jpg" alt="기타 의료소모품">
+          </div>
+          <h3>기타 의료소모품</h3>
+          <p>무통백(PCA), 유착방지제 등 수술 후 회복과 환자 편의를 위한 소모품을 공급합니다.</p>
+          <span class="category-link">제품 상세 보기 →</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ★ 공통 CTA 배너 영역 (수정 금지) ★ -->
+<section class="cta-banner">
+  <h2>준메디칼의 제품 및 파트너십이 궁금하십니까?</h2>
+  <p>B2B 병원 유통, 대리점 개설 문의 등 궁금하신 사안을 남겨주시면 담당자가 빠른 시일 내에 상세히 답변드리겠습니다.</p>
+  <a href="contact.html" class="btn-primary">견적·문의하기</a>
+</section>
+
+<!-- ★ 공통 푸터 영역 ★ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-layout">
+      <div class="footer-left">
+        <div class="footer-name">준메디칼 주식회사 JUN MEDICAL Co., Ltd.</div>
+        <div class="footer-info">
+          <span>대표 이우진</span>
+          <span>충청남도 천안시 서북구 도원8길 38, 402호(성정동)</span><br>
+          <span>사업자등록번호 869-87-03464</span>
+          <span>의료기기판매업 신고번호 제2026-4490261-00002호</span><br>
+          <span>Tel 041-522-9917</span>
+          <span>Fax 041-522-9918</span>
+          <span>E-mail junmed14@naver.com</span>
+        </div>
+      </div>
+      <div class="footer-right">
+        <a href="index.html" class="footer-logo" aria-label="준메디칼 주식회사">
+          <div class="footer-logo-symbol">
+            <svg viewBox="0 0 36 36" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="18" cy="18" r="16" stroke="#0284c7" stroke-width="2.5"/>
+              <path d="M18 9V27M9 18H27" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="footer-logo-text">
+            <span class="footer-logo-ko">준 메 디 칼</span>
+            <span class="footer-logo-en">JUN MEDICAL Co., Ltd.</span>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 준메디칼 주식회사. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- 우측 하단 퀵 플로팅 상담/견적 바 & 카카오톡 채널 -->
+<div class="floating-quick-widget" id="floatingWidget">
+  <div class="floating-quick-popup" id="floatingPopup">
+    <div class="floating-quick-header">
+      빠른 상담 & 견적 안내
+      <span>09:00 ~ 18:00</span>
+    </div>
+    <div class="floating-quick-list">
+      <a href="tel:041-522-9917" class="floating-quick-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        전화 상담 (041-522-9917)
+      </a>
+      <a href="contact.html" class="floating-quick-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        온라인 견적 요청서
+      </a>
+      <a href="mailto:junmed14@naver.com" class="floating-quick-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg>
+        이메일 문의
+      </a>
+    </div>
+  </div>
+  <div class="floating-btn-group">
+    <a href="https://pf.kakao.com/_xfNtxmG/chat" target="_blank" rel="noopener noreferrer" class="floating-kakao-btn" aria-label="카카오톡 1:1 상담" title="카카오톡 1:1 상담">
+      <span class="floating-tooltip">카카오톡 상담</span>
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+        <path d="M12 3c-5.52 0-10 3.58-10 8 0 2.87 1.89 5.38 4.73 6.75l-.96 3.55a.5.5 0 0 0 .73.56l3.81-2.47c.56.07 1.13.11 1.69.11 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
+      </svg>
+    </a>
+    <button type="button" class="floating-quick-btn" onclick="toggleFloatingPopup()" aria-label="빠른 상담 문의" title="빠른 상담 및 견적">
+      <span class="floating-tooltip">빠른 견적·문의</span>
+      <span class="btn-badge"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    </button>
+    <button type="button" class="floating-top-btn" id="scrollTopBtn" onclick="scrollToTop()" aria-label="상단으로 이동" title="상단으로">
+      <span class="floating-tooltip">상단으로</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+      <span class="top-text">TOP</span>
+    </button>
+  </div>
+</div>
+
+<script>
+function toggleNav() {
+  document.getElementById('siteNav').classList.toggle('open');
+}
+function toggleFloatingPopup(){
+  const popup = document.getElementById('floatingPopup');
+  popup.classList.toggle('open');
+}
+function scrollToTop(){
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// 스크롤 시 '상단으로' 버튼 표시/숨김 제어
+window.addEventListener('scroll', () => {
+  const topBtn = document.getElementById('scrollTopBtn');
+  if (topBtn) {
+    if (window.scrollY > 200) {
+      topBtn.classList.add('visible');
+    } else {
+      topBtn.classList.remove('visible');
+    }
+  }
+}, { passive: true });
+
+// 빠른 견적·문의 아이콘 마우스 호버 시 팝업 열기/닫기
+document.addEventListener('DOMContentLoaded', () => {
+  const popup = document.getElementById('floatingPopup');
+  const quickBtn = document.querySelector('.floating-quick-btn');
+
+  if (popup && quickBtn) {
+    let hideTimer;
+    const show = () => {
+      clearTimeout(hideTimer);
+      popup.classList.add('show');
+    };
+    const hide = () => {
+      hideTimer = setTimeout(() => {
+        popup.classList.remove('show');
+      }, 150);
+    };
+
+    quickBtn.addEventListener('mouseenter', show);
+    quickBtn.addEventListener('mouseleave', hide);
+    popup.addEventListener('mouseenter', show);
+    popup.addEventListener('mouseleave', hide);
+  }
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  reveals.forEach(el => observer.observe(el));
+});
+</script>
+<script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>
+<script type="text/javascript">
+if(!wcs_add) var wcs_add = {};
+wcs_add["wa"] = "3cd160a8a16168";
+if(window.wcs) {
+  wcs_do();
+}
+</script>
+</body>
+</html>

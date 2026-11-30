@@ -1,0 +1,1251 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="naver-site-verification" content="172b3e8fc9901ca862969ce2aa9cf8cab3a00715" />
+  <title>준메디칼 주식회사 | 수술실 의료기기 및 소모품 전문 유통</title>
+  <meta name="description" content="산부인과, 외과 수술실(O.R) 복강경 수술장비, 수술포, 봉합사 의료기기 전문 유통 기업 준메디칼입니다.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .flag-icon {
+      width: 1.25em; height: 0.9em; vertical-align: -0.1em;
+      margin-left: 6px; border-radius: 2px;
+      box-shadow: 0 0 0 1px rgba(0,0,0,.08);
+      display: inline-block;
+    }
+
+    /* 취급제품 카드 — 1줄 5칸 세로 확장형 사각 이미지 프레임 (모든 카드 동일 크기) */
+    .category-img-wrap {
+      width: calc(100% + 36px);
+      margin: -24px -18px 18px -18px;
+      height: 195px;
+      overflow: hidden;
+      border-radius: var(--radius) var(--radius) 0 0;
+      background: var(--sky-subtle);
+      border-bottom: 1px solid var(--border);
+    }
+    .category-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /* 협력 의료기관 슬라이드 속도 — 기존 48s의 2배로 늦춤 */
+    .hospital-ticker-track {
+      animation-duration: 96s;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ★ 헤더 (수정 금지) ★ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-ko">준 메 디 칼</span>
+      <span class="logo-en">JUN MEDICAL Co., Ltd.</span>
+    </a>
+    <button class="nav-toggle" onclick="toggleNav()" aria-label="메뉴">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="site-nav" id="siteNav">
+      <li>
+        <a href="about.html">회사소개</a>
+        <ul class="dropdown">
+          <li><a href="about.html#greeting">인사말</a></li>
+          <li><a href="about.html#history">연혁</a></li>
+          <li><a href="about.html#location">오시는 길</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="products.html">취급제품</a>
+        <ul class="dropdown">
+          <li><a href="products-laparoscopy.html">복강경 수술기구</a></li>
+          <li><a href="products-drape.html">수술포·멸균포</a></li>
+          <li><a href="products-dvt.html">DVT 예방장비</a></li>
+          <li><a href="products-sitzbath.html">좌욕온수 세정기</a></li>
+          <li><a href="products-etc.html">기타 의료소모품</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="brands.html">파트너 브랜드</a>
+        <ul class="dropdown">
+          <li><a href="brands.html#wisap">WISAP (독일)</a></li>
+          <li><a href="brands.html#coopersurgical">CooperSurgical (미국)</a></li>
+          <li><a href="brands.html#sejong">세종헬스케어</a></li>
+          <li><a href="brands.html#mb2020">MB2020</a></li>
+          <li><a href="brands.html#bowon">보원테크</a></li>
+        </ul>
+      </li>
+      <li><a href="careers.html">인재채용</a></li>
+      <li><a href="contact.html" class="btn-inquiry">견적·문의</a></li>
+      <li>
+        <a href="mall.html" target="_blank" rel="noopener noreferrer" class="btn-shop">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span>온라인몰</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+  <!-- ★ 메인 히어로 ★ -->
+  <section class="main-hero">
+    <div class="hero-tag">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      공식 의료기기 수입·판매 전문 기업
+    </div>
+    <div class="hero-label">Medical Device Distribution</div>
+    <h1>의료 현장의 신뢰할 수 있는<br><em>정밀 의료기기 파트너</em></h1>
+    <p>복강경 수술기구부터 수술포·DVT 예방장비·좌욕온수 세정기까지<br>병원·의료기관에 필요한 정밀 제품을 전문적으로 공급합니다.</p>
+    <div class="cta-group">
+      <a href="products.html" class="btn-primary">취급제품 카테고리</a>
+      <a href="contact.html" class="btn-outline">1:1 빠른 견적 문의</a>
+    </div>
+  </section>
+
+  <!-- 공식 인증 및 신뢰도 배지 (Trust Badges) -->
+  <section class="trust-strip">
+    <div class="trust-badge-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      식약처 의료기기판매업 정식 신고 (제2026-4490261-00002호)
+    </div>
+    <div class="trust-badge-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      100% 공식 인증 정품 유통
+    </div>
+    <div class="trust-badge-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+      수술 일정 맞춤 신속 납기 지원
+    </div>
+  </section>
+
+  <!-- 숫자 강조 -->
+  <section class="stats-bar reveal">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <div class="stat-num">5<span>개</span></div>
+        <div class="stat-label">파트너 브랜드</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100<span>+</span></div>
+        <div class="stat-label">정밀 취급 제품 품목</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">24<span>H</span></div>
+        <div class="stat-label">긴급 문의 신속 대응</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">전국<span>망</span></div>
+        <div class="stat-label">주요 병원·의료기관 공급</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 제품 카테고리 -->
+  <section class="section bg-gray">
+    <div class="section-inner">
+      <div class="section-label">Products</div>
+      <h2 class="section-title">취급 제품</h2>
+      <div class="divider"></div>
+      <div class="category-grid">
+        <a href="products-laparoscopy.html" class="category-card reveal">
+          <div class="category-img-wrap">
+            <img src="images/복강경수술기구_이미지.jpg" alt="복강경 수술기구">
+          </div>
+          <h3>복강경 수술기구</h3>
+          <p>WISAP·CooperSurgical의 정밀 복강경 기구. 트로카, 겸자, 자궁 조작기 등 다양한 품목을 공급합니다.</p>
+          <span class="category-link">제품 상세 보기 →</span>
+        </a>
+        <a href="products-drape.html" class="category-card reveal">
+          <div class="category-img-wrap">
+            <img src="images/수술포멸균포_이미지.png" alt="수술포·멸균포">
+          </div>
+          <h3>수술포·멸균포</h3>
+          <p>세종헬스케어의 수술 부위별 맞춤 수술포와 의료기기 멸균 포장재를 안정적으로 공급합니다.</p>
+          <span class="category-link">제품 상세 보기 →</span>
+        </a>
+        <a href="products-dvt.html" class="category-card reveal">
+          <div class="category-img-wrap">
+            <img src="images/DVT예방장비_이미지.jpg" alt="DVT 예방장비">
+          </div>
+          <h3>DVT 예방장비</h3>
+          <p>MB2020의 간헐적 공기 압박 장치(IPC)로 수술 전후 심부정맥혈전증을 예방합니다.</p>
+          <span class="category-link">제품 상세 보기 →</span>
+        </a>
+        <a href="products-sitzbath.html" class="category-card reveal">
+          <div class="category-img-wrap">
+            <img src="images/bowon-sitz-01.jpg" alt="좌욕온수 세정기">
+          </div>
+          <h3>좌욕온수 세정기</h3>
+          <p>보원테크의 산모 전용 온수세정·공기방울 좌욕·원적외선 온풍건조 3-in-1 케어 시스템입니다.</p>
+          <span class="category-link">제품 상세 보기 →</span>
+        </a>
+        <a href="products-etc.html" class="category-card reveal">
+          <div class="category-img-wrap">
+            <img src="images/기타의료소모품_이미지.jpg" alt="기타 의료소모품">
+          </div>
+          <h3>기타 의료소모품</h3>
+          <p>무통백(PCA), 유착방지제 등 수술 후 회복과 환자 편의를 위한 소모품을 공급합니다.</p>
+          <span class="category-link">제품 상세 보기 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 파트너 브랜드 -->
+  <section class="section reveal">
+    <div class="section-inner" style="text-align:center;">
+      <div class="section-label">Partners</div>
+      <h2 class="section-title">파트너 브랜드</h2>
+      <div class="divider" style="margin:12px auto 28px;"></div>
+      <p class="section-desc" style="margin:0 auto 0;">
+        검증된 글로벌·국내 브랜드와 공식 파트너십을 통해 신뢰할 수 있는 제품을 공급합니다.
+      </p>
+      <div class="brand-strip">
+        <a href="brands.html#wisap" class="brand-pill">WISAP Laparoscopy <svg class="flag-icon" viewBox="0 0 5 3" xmlns="http://www.w3.org/2000/svg"><rect width="5" height="1" y="0" fill="#000000"/><rect width="5" height="1" y="1" fill="#DD0000"/><rect width="5" height="1" y="2" fill="#FFCE00"/></svg></a>
+        <a href="brands.html#coopersurgical" class="brand-pill">CooperSurgical <svg class="flag-icon" viewBox="0 0 19 10" xmlns="http://www.w3.org/2000/svg"><rect width="19" height="10" fill="#B22234"/><g fill="#ffffff"><rect y="0.77" width="19" height="0.77"/><rect y="2.31" width="19" height="0.77"/><rect y="3.85" width="19" height="0.77"/><rect y="5.38" width="19" height="0.77"/><rect y="6.92" width="19" height="0.77"/><rect y="8.46" width="19" height="0.77"/></g><rect width="7.6" height="5.38" fill="#3C3B6E"/><g fill="#ffffff"><circle cx="1.2" cy="1.1" r="0.35"/><circle cx="2.6" cy="1.1" r="0.35"/><circle cx="4" cy="1.1" r="0.35"/><circle cx="5.4" cy="1.1" r="0.35"/><circle cx="6.8" cy="1.1" r="0.35"/><circle cx="1.9" cy="2.2" r="0.35"/><circle cx="3.3" cy="2.2" r="0.35"/><circle cx="4.7" cy="2.2" r="0.35"/><circle cx="6.1" cy="2.2" r="0.35"/><circle cx="1.2" cy="3.3" r="0.35"/><circle cx="2.6" cy="3.3" r="0.35"/><circle cx="4" cy="3.3" r="0.35"/><circle cx="5.4" cy="3.3" r="0.35"/><circle cx="6.8" cy="3.3" r="0.35"/><circle cx="1.9" cy="4.4" r="0.35"/><circle cx="3.3" cy="4.4" r="0.35"/><circle cx="4.7" cy="4.4" r="0.35"/><circle cx="6.1" cy="4.4" r="0.35"/></g></svg></a>
+        <a href="brands.html#sejong" class="brand-pill">세종헬스케어 <svg class="flag-icon" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg"><rect width="30" height="20" fill="#ffffff"/><g transform="translate(15,10)"><circle r="5" fill="#C60C30"/><path d="M0,-5 A2.5,2.5 0 0,0 0,0 A2.5,2.5 0 0,1 0,5 A5,5 0 0,1 0,-5 Z" fill="#003478"/></g><g fill="#000000"><rect x="3.5" y="2.3" width="5.5" height="0.9"/><rect x="3.5" y="3.9" width="5.5" height="0.9"/><rect x="3.5" y="5.5" width="5.5" height="0.9"/><rect x="21" y="12.6" width="2.2" height="0.9"/><rect x="24.3" y="12.6" width="2.2" height="0.9"/><rect x="21" y="14.2" width="2.2" height="0.9"/><rect x="24.3" y="14.2" width="2.2" height="0.9"/><rect x="21" y="15.8" width="2.2" height="0.9"/><rect x="24.3" y="15.8" width="2.2" height="0.9"/><rect x="3.5" y="12.6" width="5.5" height="0.9"/><rect x="3.5" y="14.2" width="2.2" height="0.9"/><rect x="6.8" y="14.2" width="2.2" height="0.9"/><rect x="3.5" y="15.8" width="5.5" height="0.9"/><rect x="21" y="2.3" width="2.2" height="0.9"/><rect x="24.3" y="2.3" width="2.2" height="0.9"/><rect x="21" y="3.9" width="5.5" height="0.9"/><rect x="21" y="5.5" width="2.2" height="0.9"/><rect x="24.3" y="5.5" width="2.2" height="0.9"/></g></svg></a>
+        <a href="brands.html#mb2020" class="brand-pill">MB2020 <svg class="flag-icon" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg"><rect width="30" height="20" fill="#ffffff"/><g transform="translate(15,10)"><circle r="5" fill="#C60C30"/><path d="M0,-5 A2.5,2.5 0 0,0 0,0 A2.5,2.5 0 0,1 0,5 A5,5 0 0,1 0,-5 Z" fill="#003478"/></g><g fill="#000000"><rect x="3.5" y="2.3" width="5.5" height="0.9"/><rect x="3.5" y="3.9" width="5.5" height="0.9"/><rect x="3.5" y="5.5" width="5.5" height="0.9"/><rect x="21" y="12.6" width="2.2" height="0.9"/><rect x="24.3" y="12.6" width="2.2" height="0.9"/><rect x="21" y="14.2" width="2.2" height="0.9"/><rect x="24.3" y="14.2" width="2.2" height="0.9"/><rect x="21" y="15.8" width="2.2" height="0.9"/><rect x="24.3" y="15.8" width="2.2" height="0.9"/><rect x="3.5" y="12.6" width="5.5" height="0.9"/><rect x="3.5" y="14.2" width="2.2" height="0.9"/><rect x="6.8" y="14.2" width="2.2" height="0.9"/><rect x="3.5" y="15.8" width="5.5" height="0.9"/><rect x="21" y="2.3" width="2.2" height="0.9"/><rect x="24.3" y="2.3" width="2.2" height="0.9"/><rect x="21" y="3.9" width="5.5" height="0.9"/><rect x="21" y="5.5" width="2.2" height="0.9"/><rect x="24.3" y="5.5" width="2.2" height="0.9"/></g></svg></a>
+        <a href="brands.html#bowon" class="brand-pill">보원테크 <svg class="flag-icon" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg"><rect width="30" height="20" fill="#ffffff"/><g transform="translate(15,10)"><circle r="5" fill="#C60C30"/><path d="M0,-5 A2.5,2.5 0 0,0 0,0 A2.5,2.5 0 0,1 0,5 A5,5 0 0,1 0,-5 Z" fill="#003478"/></g><g fill="#000000"><rect x="3.5" y="2.3" width="5.5" height="0.9"/><rect x="3.5" y="3.9" width="5.5" height="0.9"/><rect x="3.5" y="5.5" width="5.5" height="0.9"/><rect x="21" y="12.6" width="2.2" height="0.9"/><rect x="24.3" y="12.6" width="2.2" height="0.9"/><rect x="21" y="14.2" width="2.2" height="0.9"/><rect x="24.3" y="14.2" width="2.2" height="0.9"/><rect x="21" y="15.8" width="2.2" height="0.9"/><rect x="24.3" y="15.8" width="2.2" height="0.9"/><rect x="3.5" y="12.6" width="5.5" height="0.9"/><rect x="3.5" y="14.2" width="2.2" height="0.9"/><rect x="6.8" y="14.2" width="2.2" height="0.9"/><rect x="3.5" y="15.8" width="5.5" height="0.9"/><rect x="21" y="2.3" width="2.2" height="0.9"/><rect x="24.3" y="2.3" width="2.2" height="0.9"/><rect x="21" y="3.9" width="5.5" height="0.9"/><rect x="21" y="5.5" width="2.2" height="0.9"/><rect x="24.3" y="5.5" width="2.2" height="0.9"/></g></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 왜 준메디칼? -->
+  <section class="section bg-gray">
+    <div class="section-inner">
+      <div class="section-label">Why Jun Medical</div>
+      <h2 class="section-title">왜 준메디칼인가요?</h2>
+      <div class="divider"></div>
+      <div class="why-grid">
+        <div class="why-item reveal">
+          <div class="why-icon">
+            <svg viewBox="0 0 48 48"><path d="M24 4 40 10 V22 C40 32 33 40 24 44 15 40 8 32 8 22 V10 Z"/><path d="M17 24 22 29 31 18"/></svg>
+          </div>
+          <div class="why-title">공식 인증 유통</div>
+          <div class="why-desc">의료기기판매업 신고 완료. 정식 인증된 경로로만 제품을 수입·공급합니다.</div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-icon">
+            <svg viewBox="0 0 48 48"><rect x="4" y="16" width="22" height="16" rx="1.5"/><path d="M26 20H36L42 26V32H26Z"/><circle cx="14" cy="34" r="3.5"/><circle cx="35" cy="34" r="3.5"/></svg>
+          </div>
+          <div class="why-title">신속한 납기</div>
+          <div class="why-desc">충분한 재고 확보와 신속한 물류 체계로 병원 수술 일정에 차질이 없도록 지원합니다.</div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-icon">
+            <svg viewBox="0 0 48 48"><path d="M8 26V22C8 13 15 6 24 6 33 6 40 13 40 22V26"/><rect x="4" y="24" width="8" height="13" rx="3.5"/><rect x="36" y="24" width="8" height="13" rx="3.5"/><path d="M40 37V38C40 41.5 37 44 33.5 44H27"/></svg>
+          </div>
+          <div class="why-title">전문 상담</div>
+          <div class="why-desc">의료기기 전문 담당자가 제품 선택부터 납품까지 1:1로 밀착 지원합니다.</div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-icon">
+            <svg viewBox="0 0 48 48"><path d="M6 16 24 8 42 16V34L24 42 6 34Z"/><path d="M6 16 24 24 42 16"/><path d="M24 24V42"/></svg>
+          </div>
+          <div class="why-title">안정적 공급</div>
+          <div class="why-desc">장기 파트너십 계약으로 안정적인 재고와 가격을 보장합니다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 주요 협력 의료기관 (Hospital Partners Infinite Ticker) -->
+  <!-- ✏️ 추후 실제 병원 로고 이미지가 준비되면 images/ 폴더에 넣고 img src 경로만 맞춰주시면 자동으로 로고 이미지로 표시됩니다. -->
+  <section class="hospital-ticker-section">
+    <div class="hospital-ticker-header reveal">
+      <div class="section-label">Partners & Hospitals</div>
+      <h2 class="section-title">주요 공급 및 협력 의료기관</h2>
+      <p>준메디칼은 전국의 유수 대학병원 및 종합병원과 함께 신뢰받는 의료 파트너십을 구축하고 있습니다.</p>
+    </div>
+
+    <div class="hospital-ticker-track-wrap">
+      <div class="hospital-ticker-track">
+
+        <!-- 1차 세트 (55개 실제 거래처 의료기관) -->
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-01.png" alt="앙즈로여성병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">앙즈로여성병원</span><span class="hospital-sub">충남 천안시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-02.png" alt="연세하임산부인과의원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">연세하임산부인과의원</span><span class="hospital-sub">충남 천안시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-03.png" alt="충청남도천안의료원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">충청남도천안의료원</span><span class="hospital-sub">충남 천안시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-04.png" alt="이화병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">이화병원</span><span class="hospital-sub">충남 천안시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-05.png" alt="안창훈 산부인과의원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">안창훈 산부인과의원</span><span class="hospital-sub">충남 천안시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-06.png" alt="혜성산부인과병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">혜성산부인과병원</span><span class="hospital-sub">충남 천안시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-07.png" alt="수연산부인과" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">수연산부인과</span><span class="hospital-sub">충남 천안시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-08.png" alt="유로센터서경근비뇨기과의원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">유로센터서경근비뇨기과의원</span><span class="hospital-sub">충남 천안시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-09.png" alt="퀸스산부인과" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">퀸스산부인과</span><span class="hospital-sub">충남 천안시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-10.png" alt="라팡 산부인과의원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">라팡 산부인과의원</span><span class="hospital-sub">충남 천안시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-11.png" alt="리더스신경외과의원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">리더스신경외과의원</span><span class="hospital-sub">충남 천안시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-12.png" alt="청당드림여성의원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">청당드림여성의원</span><span class="hospital-sub">충남 천안시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-13.png" alt="새로여성의원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">새로여성의원</span><span class="hospital-sub">충남 천안시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-14.png" alt="미유외과의원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">미유외과의원</span><span class="hospital-sub">충남 아산시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-15.png" alt="순천향대학교부속천안병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">순천향대학교부속천안병원</span><span class="hospital-sub">충남 아산시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-16.png" alt="리본 산부인과" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">리본 산부인과</span><span class="hospital-sub">충남 아산시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-17.png" alt="현대병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">현대병원</span><span class="hospital-sub">충남 아산시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-18.png" alt="미래산부인과" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">미래산부인과</span><span class="hospital-sub">충북 진천군</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-19.png" alt="단양군보건의료원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">단양군보건의료원</span><span class="hospital-sub">충북 단양군</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-20.png" alt="성모 유 외과" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">성모 유 외과</span><span class="hospital-sub">경기 평택시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-21.png" alt="박애병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">박애병원</span><span class="hospital-sub">충남 평택시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-22.png" alt="삼성온유외과의원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">삼성온유외과의원</span><span class="hospital-sub">경기 평택시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-23.png" alt="더네이처산부인과" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">더네이처산부인과</span><span class="hospital-sub">경기 평택시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-24.png" alt="라움산부인과의원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">라움산부인과의원</span><span class="hospital-sub">경기 평택시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-25.png" alt="주식회사 럭셔리포레" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">주식회사 럭셔리포레</span><span class="hospital-sub">경기 평택시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-26.png" alt="이보리아 산후조리원 주식회사" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">이보리아 산후조리원 주식회사</span><span class="hospital-sub">경기 평택시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-27.png" alt="지엔산부인과" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">지엔산부인과</span><span class="hospital-sub">충남 평택시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-28.png" alt="모태안여성병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">모태안여성병원</span><span class="hospital-sub">충북 청주시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-29.png" alt="다나여성병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">다나여성병원</span><span class="hospital-sub">충북 청주시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-30.png" alt="엠에스여성의원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">엠에스여성의원</span><span class="hospital-sub">충북 청주시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-31.png" alt="진산부인과의원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">진산부인과의원</span><span class="hospital-sub">충북 청주시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-32.png" alt="하안유산부인과" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">하안유산부인과</span><span class="hospital-sub">충북 청주시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-33.png" alt="방서미즈닥터여성의원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">방서미즈닥터여성의원</span><span class="hospital-sub">충북 청주시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-34.png" alt="담대항외과의원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">담대항외과의원</span><span class="hospital-sub">충북 청주시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-35.png" alt="충북대학교병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">충북대학교병원</span><span class="hospital-sub">충북 청주시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-36.png" alt="청주의료원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">청주의료원</span><span class="hospital-sub">충북 청주시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-37.png" alt="(재)청주성모병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">(재)청주성모병원</span><span class="hospital-sub">충북 청주시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-38.png" alt="마디사랑병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">마디사랑병원</span><span class="hospital-sub">충북 청주시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-39.png" alt="서산중앙병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">서산중앙병원</span><span class="hospital-sub">충남 당진시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-40.png" alt="미즈맘산부인과의원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">미즈맘산부인과의원</span><span class="hospital-sub">충남 당진시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-41.png" alt="당진종합병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">당진종합병원</span><span class="hospital-sub">충남 당진시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-42.png" alt="세종충남대학교병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">세종충남대학교병원</span><span class="hospital-sub">세종</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-43.png" alt="서 산부인과" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">서 산부인과</span><span class="hospital-sub">세종</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-44.png" alt="세종 드이자르 산후조리원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">세종 드이자르 산후조리원</span><span class="hospital-sub">세종</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-45.png" alt="시온산후조리원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">시온산후조리원</span><span class="hospital-sub">세종</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-46.png" alt="세종 연세산후조리원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">세종 연세산후조리원</span><span class="hospital-sub">세종</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-47.png" alt="(주) 봄날산후조리원 세종점" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">(주) 봄날산후조리원 세종점</span><span class="hospital-sub">세종</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-48.png" alt="르보아 산후조리원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">르보아 산후조리원</span><span class="hospital-sub">세종</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-49.png" alt="(의)영훈의료재단유성선병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">(의)영훈의료재단유성선병원</span><span class="hospital-sub">대전 유성구</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-50.png" alt="충남대학교병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">충남대학교병원</span><span class="hospital-sub">대전 중구</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-51.png" alt="더블유(W)산후조리원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">더블유(W)산후조리원</span><span class="hospital-sub">대전 서구</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-52.png" alt="건양대학교병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">건양대학교병원</span><span class="hospital-sub">대전 서구</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-53.png" alt="미즈러브여성비뇨기과의원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">미즈러브여성비뇨기과의원</span><span class="hospital-sub">서울 서초구</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-54.png" alt="(의)백제병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">(의)백제병원</span><span class="hospital-sub">충남 논산시</span></div>
+        </div>
+
+        <div class="hospital-logo-card">
+          <img src="images/hospital-partner-55.png" alt="모아산부인과" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">모아산부인과</span><span class="hospital-sub">충남 논산시</span></div>
+        </div>
+
+        <!-- 2차 세트 (무한 루프 끊김 방지용 복제본) -->
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-01.png" alt="앙즈로여성병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">앙즈로여성병원</span><span class="hospital-sub">충남 천안시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-02.png" alt="연세하임산부인과의원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">연세하임산부인과의원</span><span class="hospital-sub">충남 천안시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-03.png" alt="충청남도천안의료원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">충청남도천안의료원</span><span class="hospital-sub">충남 천안시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-04.png" alt="이화병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">이화병원</span><span class="hospital-sub">충남 천안시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-05.png" alt="안창훈 산부인과의원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">안창훈 산부인과의원</span><span class="hospital-sub">충남 천안시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-06.png" alt="혜성산부인과병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">혜성산부인과병원</span><span class="hospital-sub">충남 천안시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-07.png" alt="수연산부인과" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">수연산부인과</span><span class="hospital-sub">충남 천안시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-08.png" alt="유로센터서경근비뇨기과의원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">유로센터서경근비뇨기과의원</span><span class="hospital-sub">충남 천안시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-09.png" alt="퀸스산부인과" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">퀸스산부인과</span><span class="hospital-sub">충남 천안시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-10.png" alt="라팡 산부인과의원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">라팡 산부인과의원</span><span class="hospital-sub">충남 천안시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-11.png" alt="리더스신경외과의원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">리더스신경외과의원</span><span class="hospital-sub">충남 천안시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-12.png" alt="청당드림여성의원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">청당드림여성의원</span><span class="hospital-sub">충남 천안시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-13.png" alt="새로여성의원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">새로여성의원</span><span class="hospital-sub">충남 천안시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-14.png" alt="미유외과의원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">미유외과의원</span><span class="hospital-sub">충남 아산시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-15.png" alt="순천향대학교부속천안병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">순천향대학교부속천안병원</span><span class="hospital-sub">충남 아산시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-16.png" alt="리본 산부인과" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">리본 산부인과</span><span class="hospital-sub">충남 아산시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-17.png" alt="현대병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">현대병원</span><span class="hospital-sub">충남 아산시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-18.png" alt="미래산부인과" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">미래산부인과</span><span class="hospital-sub">충북 진천군</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-19.png" alt="단양군보건의료원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">단양군보건의료원</span><span class="hospital-sub">충북 단양군</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-20.png" alt="성모 유 외과" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">성모 유 외과</span><span class="hospital-sub">경기 평택시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-21.png" alt="박애병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">박애병원</span><span class="hospital-sub">충남 평택시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-22.png" alt="삼성온유외과의원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">삼성온유외과의원</span><span class="hospital-sub">경기 평택시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-23.png" alt="더네이처산부인과" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">더네이처산부인과</span><span class="hospital-sub">경기 평택시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-24.png" alt="라움산부인과의원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">라움산부인과의원</span><span class="hospital-sub">경기 평택시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-25.png" alt="주식회사 럭셔리포레" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">주식회사 럭셔리포레</span><span class="hospital-sub">경기 평택시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-26.png" alt="이보리아 산후조리원 주식회사" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">이보리아 산후조리원 주식회사</span><span class="hospital-sub">경기 평택시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-27.png" alt="지엔산부인과" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">지엔산부인과</span><span class="hospital-sub">충남 평택시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-28.png" alt="모태안여성병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">모태안여성병원</span><span class="hospital-sub">충북 청주시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-29.png" alt="다나여성병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">다나여성병원</span><span class="hospital-sub">충북 청주시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-30.png" alt="엠에스여성의원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">엠에스여성의원</span><span class="hospital-sub">충북 청주시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-31.png" alt="진산부인과의원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">진산부인과의원</span><span class="hospital-sub">충북 청주시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-32.png" alt="하안유산부인과" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">하안유산부인과</span><span class="hospital-sub">충북 청주시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-33.png" alt="방서미즈닥터여성의원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">방서미즈닥터여성의원</span><span class="hospital-sub">충북 청주시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-34.png" alt="담대항외과의원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">담대항외과의원</span><span class="hospital-sub">충북 청주시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-35.png" alt="충북대학교병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">충북대학교병원</span><span class="hospital-sub">충북 청주시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-36.png" alt="청주의료원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">청주의료원</span><span class="hospital-sub">충북 청주시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-37.png" alt="(재)청주성모병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">(재)청주성모병원</span><span class="hospital-sub">충북 청주시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-38.png" alt="마디사랑병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">마디사랑병원</span><span class="hospital-sub">충북 청주시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-39.png" alt="서산중앙병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">서산중앙병원</span><span class="hospital-sub">충남 당진시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-40.png" alt="미즈맘산부인과의원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">미즈맘산부인과의원</span><span class="hospital-sub">충남 당진시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-41.png" alt="당진종합병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">당진종합병원</span><span class="hospital-sub">충남 당진시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-42.png" alt="세종충남대학교병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">세종충남대학교병원</span><span class="hospital-sub">세종</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-43.png" alt="서 산부인과" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">서 산부인과</span><span class="hospital-sub">세종</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-44.png" alt="세종 드이자르 산후조리원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">세종 드이자르 산후조리원</span><span class="hospital-sub">세종</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-45.png" alt="시온산후조리원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">시온산후조리원</span><span class="hospital-sub">세종</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-46.png" alt="세종 연세산후조리원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">세종 연세산후조리원</span><span class="hospital-sub">세종</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-47.png" alt="(주) 봄날산후조리원 세종점" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">(주) 봄날산후조리원 세종점</span><span class="hospital-sub">세종</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-48.png" alt="르보아 산후조리원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">르보아 산후조리원</span><span class="hospital-sub">세종</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-49.png" alt="(의)영훈의료재단유성선병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">(의)영훈의료재단유성선병원</span><span class="hospital-sub">대전 유성구</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-50.png" alt="충남대학교병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">충남대학교병원</span><span class="hospital-sub">대전 중구</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-51.png" alt="더블유(W)산후조리원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">더블유(W)산후조리원</span><span class="hospital-sub">대전 서구</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-52.png" alt="건양대학교병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">건양대학교병원</span><span class="hospital-sub">대전 서구</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-53.png" alt="미즈러브여성비뇨기과의원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">미즈러브여성비뇨기과의원</span><span class="hospital-sub">서울 서초구</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-54.png" alt="(의)백제병원" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">(의)백제병원</span><span class="hospital-sub">충남 논산시</span></div>
+        </div>
+
+        <div class="hospital-logo-card" aria-hidden="true">
+          <img src="images/hospital-partner-55.png" alt="모아산부인과" class="hospital-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display:none;">
+          <div class="hospital-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg></div>
+          <div class="hospital-text-wrap"><span class="hospital-name">모아산부인과</span><span class="hospital-sub">충남 논산시</span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ★ CTA 배너 (수정 금지) ★ -->
+<section class="cta-banner">
+  <h2>제품 문의 및 견적이 필요하신가요?</h2>
+  <p>병원·의료기관 담당자분께 빠르게 안내해 드립니다.</p>
+  <a href="contact.html" class="btn-primary">견적·문의하기</a>
+</section>
+
+<!-- ★ 푸터 ★ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-layout">
+      <div class="footer-left">
+        <div class="footer-name">준메디칼 주식회사 JUN MEDICAL Co., Ltd.</div>
+        <div class="footer-info">
+          <span>대표 이우진</span>
+          <span>충청남도 천안시 서북구 도원8길 38, 402호(성정동)</span><br>
+          <span>사업자등록번호 869-87-03464</span>
+          <span>의료기기판매업 신고번호 제2026-4490261-00002호</span><br>
+          <span>Tel 041-522-9917</span>
+          <span>Fax 041-522-9918</span>
+          <span>E-mail junmed14@naver.com</span>
+        </div>
+      </div>
+      <div class="footer-right">
+        <a href="index.html" class="footer-logo" aria-label="준메디칼 주식회사">
+          <div class="footer-logo-symbol">
+            <svg viewBox="0 0 36 36" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="18" cy="18" r="16" stroke="#0284c7" stroke-width="2.5"/>
+              <path d="M18 9V27M9 18H27" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="footer-logo-text">
+            <span class="footer-logo-ko">준 메 디 칼</span>
+            <span class="footer-logo-en">JUN MEDICAL Co., Ltd.</span>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 준메디칼 주식회사. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- 우측 하단 퀵 플로팅 상담/견적 바 & 카카오톡 채널 -->
+<div class="floating-quick-widget" id="floatingWidget">
+  <div class="floating-quick-popup" id="floatingPopup">
+    <div class="floating-quick-header">
+      빠른 상담 & 견적 안내
+      <span>09:00 ~ 18:00</span>
+    </div>
+    <div class="floating-quick-list">
+      <a href="tel:041-522-9917" class="floating-quick-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        전화 상담 (041-522-9917)
+      </a>
+      <a href="contact.html" class="floating-quick-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        온라인 견적 요청서
+      </a>
+      <a href="mailto:junmed14@naver.com" class="floating-quick-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg>
+        이메일 문의
+      </a>
+    </div>
+  </div>
+  <div class="floating-btn-group">
+    <a href="https://pf.kakao.com/_xfNtxmG/chat" target="_blank" rel="noopener noreferrer" class="floating-kakao-btn" aria-label="카카오톡 1:1 상담" title="카카오톡 1:1 상담">
+      <span class="floating-tooltip">카카오톡 상담</span>
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+        <path d="M12 3c-5.52 0-10 3.58-10 8 0 2.87 1.89 5.38 4.73 6.75l-.96 3.55a.5.5 0 0 0 .73.56l3.81-2.47c.56.07 1.13.11 1.69.11 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
+      </svg>
+    </a>
+    <button type="button" class="floating-quick-btn" onclick="toggleFloatingPopup()" aria-label="빠른 상담 문의" title="빠른 상담 및 견적">
+      <span class="floating-tooltip">빠른 견적·문의</span>
+      <span class="btn-badge"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    </button>
+    <button type="button" class="floating-top-btn" id="scrollTopBtn" onclick="scrollToTop()" aria-label="상단으로 이동" title="상단으로">
+      <span class="floating-tooltip">상단으로</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+      <span class="top-text">TOP</span>
+    </button>
+  </div>
+</div>
+
+<!-- 메인 홈 오픈 안내 듀얼 플로팅 팝업 (임시 비활성화 상태로 안전하게 보관 — '팝업창 다시 오픈' 요청 시 즉시 노출) -->
+<div class="popup-showcase-overlay" id="popupShowcaseOverlay" style="display: none;">
+  <div class="popup-card-group">
+
+    <!-- 카드 1: 다크 네이비 테마 (폰트 타이포그래피 강조 — 공식 홈페이지 GRAND OPEN) -->
+    <div class="popup-card popup-card-dark" id="popupCard1">
+      <a href="products.html" style="display: flex; flex-direction: column; text-decoration: none; color: inherit; flex: 1;">
+        <div class="popup-card-dark-body">
+          <div class="popup-dark-badge">
+            ✨ JUN MEDICAL OFFICIAL
+          </div>
+          <div class="popup-dark-company">준메디칼 주식회사</div>
+          <h3 class="popup-dark-open-title">
+            공식 홈페이지
+            <span>GRAND OPEN!</span>
+          </h3>
+          <div class="popup-dark-divider"></div>
+          <p class="popup-dark-desc">
+            의료 현장에 꼭 필요한 <strong>정밀 복강경 수술기구, 맞춤 수술포·멸균포, DVT 예방장비</strong>의 전문 정보를 보다 편리하게 확인하실 수 있습니다.
+          </p>
+          <div class="popup-dark-btn">
+            취급 제품 &amp; 브랜드 둘러보기 &rarr;
+          </div>
+        </div>
+      </a>
+      <div class="popup-bottom-bar">
+        <label class="popup-check-label">
+          <input type="checkbox" id="dontShowPopupChk1" onchange="handleClosePopup(1)">
+          <span>오늘 하루동안 열지 않기</span>
+        </label>
+        <button type="button" class="popup-close-btn" onclick="handleClosePopup(1)">
+          닫기 &times;
+        </button>
+      </div>
+    </div>
+
+    <!-- 카드 2: 브라이트 화이트 테마 (온라인 쇼핑몰 COMING SOON 홍보) -->
+    <div class="popup-card popup-card-light" id="popupCard2">
+      <a href="mall.html" style="display: flex; flex-direction: column; text-decoration: none; color: inherit; flex: 1;">
+        <div class="popup-card-light-top">
+          <img src="images/online-store-banner.jpg" alt="준메디칼 공식 온라인몰 오픈 예정">
+        </div>
+        <div class="popup-card-light-body">
+          <div class="popup-card-light-tag">B2B 의료기기 전문 스토어</div>
+          <div class="popup-card-light-title">
+            준메디칼 온라인몰<br>
+            <strong>COMING SOON!</strong>
+          </div>
+          <p class="popup-card-light-sub">
+            병원·의료기관 전담 신속 주문 및 재고 확인<br>온라인 서비스를 준비 중입니다.
+          </p>
+          <div class="popup-light-btn">
+            <span>스토어 오픈 안내 바로가기</span>
+            <span class="popup-card-light-arrow">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+      </a>
+      <div class="popup-bottom-bar">
+        <label class="popup-check-label">
+          <input type="checkbox" id="dontShowPopupChk2" onchange="handleClosePopup(2)">
+          <span>오늘 하루동안 열지 않기</span>
+        </label>
+        <button type="button" class="popup-close-btn" onclick="handleClosePopup(2)">
+          닫기 &times;
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function toggleNav(){document.getElementById('siteNav').classList.toggle('open');}
+function toggleFloatingPopup(){
+  const popup = document.getElementById('floatingPopup');
+  popup.classList.toggle('open');
+}
+function scrollToTop(){
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// 메인 팝업 노출 스위치 (false: 임시 비활성화 보관 / true: 활성화 - '팝업창 다시 오픈' 요청 시 활성화)
+const POPUP_AUTO_OPEN = false;
+
+// 메인 팝업 개별 노출 및 독립 닫기 제어
+function checkShowcasePopup() {
+  const overlay = document.getElementById('popupShowcaseOverlay');
+  if (!POPUP_AUTO_OPEN) {
+    if (overlay) overlay.style.display = 'none';
+    return;
+  }
+
+  const today = new Date().toISOString().slice(0, 10);
+  const hide1 = localStorage.getItem('junmedical_popup1_hide') === today;
+  const hide2 = localStorage.getItem('junmedical_popup2_hide') === today;
+
+  const card1 = document.getElementById('popupCard1');
+  const card2 = document.getElementById('popupCard2');
+
+  if (card1 && hide1) card1.style.display = 'none';
+  if (card2 && hide2) card2.style.display = 'none';
+
+  // 둘 다 오늘 하루 닫기 설정된 경우 오버레이 자체를 띄우지 않음
+  if (hide1 && hide2) {
+    if (overlay) overlay.style.display = 'none';
+    return;
+  }
+
+  if (overlay) {
+    overlay.style.display = '';
+    setTimeout(() => {
+      overlay.classList.add('active');
+    }, 250);
+  }
+}
+
+function handleClosePopup(cardIndex) {
+  const today = new Date().toISOString().slice(0, 10);
+  const chk = document.getElementById('dontShowPopupChk' + cardIndex);
+  if (chk && chk.checked) {
+    localStorage.setItem('junmedical_popup' + cardIndex + '_hide', today);
+  }
+
+  const targetCard = document.getElementById('popupCard' + cardIndex);
+  if (targetCard) {
+    targetCard.style.transition = 'opacity 0.22s ease, transform 0.22s ease';
+    targetCard.style.opacity = '0';
+    targetCard.style.transform = 'scale(0.92)';
+    setTimeout(() => {
+      targetCard.style.display = 'none';
+      checkAllPopupsClosed();
+    }, 220);
+  } else {
+    checkAllPopupsClosed();
+  }
+}
+
+function checkAllPopupsClosed() {
+  const card1 = document.getElementById('popupCard1');
+  const card2 = document.getElementById('popupCard2');
+  const overlay = document.getElementById('popupShowcaseOverlay');
+
+  const isCard1Hidden = !card1 || card1.style.display === 'none';
+  const isCard2Hidden = !card2 || card2.style.display === 'none';
+
+  if (isCard1Hidden && isCard2Hidden && overlay) {
+    overlay.classList.remove('active');
+  }
+}
+
+function closeShowcasePopup() {
+  const overlay = document.getElementById('popupShowcaseOverlay');
+  if (overlay) {
+    overlay.classList.remove('active');
+  }
+}
+
+// 모달 바깥 배경 클릭 시 닫기
+document.addEventListener('click', (e) => {
+  const overlay = document.getElementById('popupShowcaseOverlay');
+  if (e.target === overlay) {
+    closeShowcasePopup();
+  }
+});
+
+// 스크롤 시 '상단으로' 버튼 표시/숨김 제어
+window.addEventListener('scroll', () => {
+  const topBtn = document.getElementById('scrollTopBtn');
+  if (topBtn) {
+    if (window.scrollY > 200) {
+      topBtn.classList.add('visible');
+    } else {
+      topBtn.classList.remove('visible');
+    }
+  }
+}, { passive: true });
+
+// 빠른 견적·문의 아이콘 마우스 호버 시 팝업 열기/닫기
+document.addEventListener('DOMContentLoaded', () => {
+  // 오픈 안내 팝업 확인
+  checkShowcasePopup();
+
+  const popup = document.getElementById('floatingPopup');
+  const quickBtn = document.querySelector('.floating-quick-btn');
+
+  if (popup && quickBtn) {
+    let hideTimer;
+    const show = () => {
+      clearTimeout(hideTimer);
+      popup.classList.add('show');
+    };
+    const hide = () => {
+      hideTimer = setTimeout(() => {
+        popup.classList.remove('show');
+      }, 150);
+    };
+
+    quickBtn.addEventListener('mouseenter', show);
+    quickBtn.addEventListener('mouseleave', hide);
+    popup.addEventListener('mouseenter', show);
+    popup.addEventListener('mouseleave', hide);
+  }
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  reveals.forEach(el => observer.observe(el));
+});
+</script>
+<script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>
+<script type="text/javascript">
+if(!wcs_add) var wcs_add = {};
+wcs_add["wa"] = "3cd160a8a16168";
+if(window.wcs) {
+  wcs_do();
+}
+</script>
+</body>
+</html>
