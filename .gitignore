@@ -7,9 +7,18 @@ server_env.txt
 *_secret*
 *credentials*
 
-# === 사내 업무 앱 / 내부 데이터 (공식 홈페이지 저장소 분리) ===
-sales_daybook/
-sales.html
+# === 사내 업무 앱 / 내부 데이터 ===
+# sales_daybook은 정적 DB·엑셀·스크립트를 전부 차단하고, 로그인 필수 UI 껍데기만 예외 허용
+sales_daybook/*
+!sales_daybook/index.html
+!sales_daybook/sales.html
+!sales_daybook/app.js
+!sales_daybook/app.css
+!sales_daybook/manifest.json
+!sales_daybook/sw.js
+!sales_daybook/icon-192.png
+!sales_daybook/icon-512.png
+!sales_daybook/apple-touch-icon.png
 jun_helper/
 family_travel/
 Claude outputs/
