@@ -1,10 +1,10 @@
-const APP_VERSION = "jun-V1-047";
+const APP_VERSION = "jun-V1-048";
 window.APP_VERSION = APP_VERSION;
 console.log(`🩺 [JUN MEDICAL] MEDI-SALES 360° System Build Version: [${APP_VERSION}] loaded.`);
 
 // [보안] 클라이언트 PIN 인증 제거 — Supabase Auth 이메일+비밀번호 인증으로 대체
 // [보안] 정적 DB 파일(sales_database.js/json, erp_customers.json, erp_products.json) 배포 제거 — 로그인 후 Supabase Cloud 전용 로드
-const DB_STORAGE_KEY = "JUN_SALES_DB_PERSISTED_V23_JUN_V1_047";
+const DB_STORAGE_KEY = "JUN_SALES_DB_PERSISTED_V24_JUN_V1_048";
 const SUPABASE_URL = "https://hkvguhttmxclyaeskznk.supabase.co";
 const SUPABASE_KEY = "sb_publishable_qZvInHl5ds9HXTJ_cMF7-g_0P-SefMJ";
 
@@ -8766,10 +8766,30 @@ async function executeSalesIncrementalUpload() {
 let smartOrderQueueList = [];
 let activeSmartOrderTs = '';
 let smartOrderPollTimer = null;
+let smartOrderDirty = false;
 
-function updateSmartOrderBadgeFromQueue(queueArr) {
+function isSmartOrderModalOpen() {
+  const modal = document.getElementById('smart-order-review-modal');
+  return Boolean(modal && modal.style.display && modal.style.display !== 'none');
+}
+
+function updateSmartOrderBadgeFromQueue(queueArr, forceOverwrite = false) {
   if (Array.isArray(queueArr)) {
-    smartOrderQueueList = queueArr;
+    // [버그 수정] 검수창이 열려 있고 수정 중(또는 폴링 외 백그라운드 20초 동기화)일 때는
+    // 현재 편집 중인 초안(activeSmartOrderTs)을 서버 이전 값으로 덮어쓰지 않고 보존한다.
+    if (!forceOverwrite && isSmartOrderModalOpen() && (smartOrderDirty || !smartOrderPollTimer)) {
+      const existingByTs = new Map((smartOrderQueueList || []).map(o => [String(o.draft_ts), o]));
+      const merged = queueArr.map(remoteOrder => {
+        const ts = String(remoteOrder.draft_ts);
+        if (ts === String(activeSmartOrderTs) && existingByTs.has(ts)) {
+          return existingByTs.get(ts);
+        }
+        return remoteOrder;
+      });
+      smartOrderQueueList = merged;
+    } else {
+      smartOrderQueueList = queueArr;
+    }
   }
   const pendingCnt = (smartOrderQueueList || []).filter(o => !o.web_status || o.web_status === 'pending' || o.web_status === 'error').length;
   const badge = document.getElementById('badge-smart-order-count');
@@ -8780,7 +8800,7 @@ function updateSmartOrderBadgeFromQueue(queueArr) {
   }
 }
 
-async function fetchSmartOrderQueueFromSupabase() {
+async function fetchSmartOrderQueueFromSupabase(forceOverwrite = false) {
   const sb = getSupabaseClient();
   if (!sb) return smartOrderQueueList;
   try {
@@ -8790,8 +8810,7 @@ async function fetchSmartOrderQueueFromSupabase() {
       .eq('code', '__SMART_ORDER_QUEUE__')
       .limit(1);
     if (!error && data && data[0] && Array.isArray(data[0].keywords)) {
-      smartOrderQueueList = data[0].keywords;
-      updateSmartOrderBadgeFromQueue(smartOrderQueueList);
+      updateSmartOrderBadgeFromQueue(data[0].keywords, forceOverwrite);
     }
   } catch (e) {
     console.warn('fetchSmartOrderQueueFromSupabase warning:', e);
@@ -8873,8 +8892,9 @@ async function openSmartOrderReviewModal(targetTs = '') {
   ensureSmartOrderReviewModalDOM();
   const modal = document.getElementById('smart-order-review-modal');
   if (modal) modal.style.display = 'flex';
+  smartOrderDirty = false;
 
-  await Promise.all([fetchSmartOrderQueueFromSupabase(), getErpProducts()]);
+  await Promise.all([fetchSmartOrderQueueFromSupabase(true), getErpProducts()]);
 
   if (targetTs) {
     activeSmartOrderTs = String(targetTs);
@@ -8887,6 +8907,7 @@ async function openSmartOrderReviewModal(targetTs = '') {
 function closeSmartOrderReviewModal() {
   const modal = document.getElementById('smart-order-review-modal');
   if (modal) modal.style.display = 'none';
+  smartOrderDirty = false;
   if (smartOrderPollTimer) {
     clearInterval(smartOrderPollTimer);
     smartOrderPollTimer = null;
@@ -8894,12 +8915,19 @@ function closeSmartOrderReviewModal() {
 }
 
 async function refreshSmartOrderReviewModal() {
-  await fetchSmartOrderQueueFromSupabase();
+  if (smartOrderDirty && !confirm('저장하지 않은 수정 내용이 있습니다. 서버 최신 상태로 새로고침할까요?')) {
+    return;
+  }
+  smartOrderDirty = false;
+  await fetchSmartOrderQueueFromSupabase(true);
   renderSmartOrderReviewModal();
   showToast('🔄 슬랙 발주 대기열 최신 상태를 불러왔습니다.');
 }
 
 function selectSmartOrderDraft(ts) {
+  if (String(ts) !== String(activeSmartOrderTs)) {
+    smartOrderDirty = false;
+  }
   activeSmartOrderTs = String(ts);
   renderSmartOrderReviewModal();
 }
@@ -9040,6 +9068,9 @@ function renderSmartOrderReviewModal() {
     `;
   }).join('');
 
+  const prevTableScroll = document.getElementById('smart-order-lines-scroll')?.scrollTop || 0;
+  const prevPaneScroll = pane.scrollTop || 0;
+
   pane.innerHTML = `
     ${statusBanner}
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.08);">
@@ -9058,7 +9089,7 @@ function renderSmartOrderReviewModal() {
       </div>
     </div>
 
-    <div style="flex:1; overflow-y:auto; border:1px solid #334155; border-radius:10px; background:#020617; margin-bottom:16px;">
+    <div id="smart-order-lines-scroll" style="flex:1; overflow-y:auto; border:1px solid #334155; border-radius:10px; background:#020617; margin-bottom:16px;">
       <table style="width:100%; border-collapse:collapse; font-size:0.82rem; text-align:left;">
         <thead style="background:#1e293b; color:#cbd5e1; position:sticky; top:0; z-index:5;">
           <tr>
@@ -9095,17 +9126,24 @@ function renderSmartOrderReviewModal() {
       </div>
     </div>
   `;
+  const newTableScroll = document.getElementById('smart-order-lines-scroll');
+  if (newTableScroll && prevTableScroll) newTableScroll.scrollTop = prevTableScroll;
+  if (prevPaneScroll) pane.scrollTop = prevPaneScroll;
 }
 
 function updateSmartOrderBuyer(val) {
   const curOrder = smartOrderQueueList.find(o => String(o.draft_ts) === String(activeSmartOrderTs));
-  if (curOrder) curOrder['거래처'] = val.trim();
+  if (curOrder) {
+    curOrder['거래처'] = val.trim();
+    smartOrderDirty = true;
+  }
 }
 
 function updateSmartOrderLineField(lineIdx, field, val) {
   const curOrder = smartOrderQueueList.find(o => String(o.draft_ts) === String(activeSmartOrderTs));
   if (!curOrder || !curOrder.lines || !curOrder.lines[lineIdx]) return;
   curOrder.lines[lineIdx][field] = val;
+  smartOrderDirty = true;
 }
 
 function revertOrderLineBoxFactor(lineIdx) {
@@ -9116,6 +9154,7 @@ function revertOrderLineBoxFactor(lineIdx) {
   if (m) {
     line['수량'] = parseFloat(m[1]);
     line.note = '';
+    smartOrderDirty = true;
     renderSmartOrderReviewModal();
     showToast(`✅ 박스 환산을 취소하고 원래 발주 수량(${line['수량']})으로 변경했습니다.`);
   }
@@ -9134,6 +9173,7 @@ function addSmartOrderLine() {
     'mark': '⚠️',
     'learn': true
   });
+  smartOrderDirty = true;
   renderSmartOrderReviewModal();
 }
 
@@ -9141,12 +9181,20 @@ function removeSmartOrderLine(lineIdx) {
   const curOrder = smartOrderQueueList.find(o => String(o.draft_ts) === String(activeSmartOrderTs));
   if (!curOrder || !curOrder.lines) return;
   curOrder.lines.splice(lineIdx, 1);
+  smartOrderDirty = true;
   renderSmartOrderReviewModal();
 }
 
 function onOrderLineProductSearch(lineIdx, query) {
+  // 다른 행에 열려 있던 드롭다운 닫기
+  document.querySelectorAll('[id^="smart-order-prod-dropdown-"]').forEach(el => {
+    if (el.id !== `smart-order-prod-dropdown-${lineIdx}`) el.style.display = 'none';
+  });
   const curOrder = smartOrderQueueList.find(o => String(o.draft_ts) === String(activeSmartOrderTs));
   if (curOrder && curOrder.lines && curOrder.lines[lineIdx]) {
+    if (curOrder.lines[lineIdx].code !== query.trim()) {
+      smartOrderDirty = true;
+    }
     curOrder.lines[lineIdx].code = query.trim();
   }
   const dd = document.getElementById(`smart-order-prod-dropdown-${lineIdx}`);
@@ -9165,8 +9213,10 @@ function onOrderLineProductSearch(lineIdx, query) {
     const code = (p.code || p.id || '').toLowerCase();
     const name = (p.name || '').toLowerCase();
     const spec = (p.spec || '').toLowerCase();
+    const aliases = Array.isArray(p.aliases) ? p.aliases.join(' ').toLowerCase() : '';
+    const keywords = Array.isArray(p.keywords) ? p.keywords.join(' ').toLowerCase() : '';
     if (!searchTerm) return true;
-    return code.includes(searchTerm) || name.includes(searchTerm) || spec.includes(searchTerm);
+    return code.includes(searchTerm) || name.includes(searchTerm) || spec.includes(searchTerm) || aliases.includes(searchTerm) || keywords.includes(searchTerm);
   }).slice(0, 15);
 
   if (matches.length === 0) {
@@ -9199,6 +9249,7 @@ function pickOrderLineProduct(lineIdx, code, name) {
   curOrder.lines[lineIdx]['정식명'] = name;
   curOrder.lines[lineIdx].mark = '✅';
   curOrder.lines[lineIdx].learn = true;
+  smartOrderDirty = true;
   renderSmartOrderReviewModal();
 }
 
@@ -9215,6 +9266,7 @@ async function submitSmartOrderWebAction(actionStatus) {
   }
 
   curOrder.web_status = actionStatus;
+  smartOrderDirty = false;
   renderSmartOrderReviewModal();
 
   const ok = await saveSmartOrderQueueToSupabase(smartOrderQueueList);
@@ -9236,7 +9288,7 @@ async function submitSmartOrderWebAction(actionStatus) {
   let tries = 0;
   smartOrderPollTimer = setInterval(async () => {
     tries++;
-    await fetchSmartOrderQueueFromSupabase();
+    await fetchSmartOrderQueueFromSupabase(true);
     const anyStillProcessing = (smartOrderQueueList || []).some(o =>
       o.web_status === 'web_approve_requested' || o.web_status === 'web_update_requested' || o.web_status === 'web_cancel_requested'
     );
