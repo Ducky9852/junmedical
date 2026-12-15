@@ -1,10 +1,10 @@
-const APP_VERSION = "jun-V1-048";
+const APP_VERSION = "jun-V1-049";
 window.APP_VERSION = APP_VERSION;
 console.log(`🩺 [JUN MEDICAL] MEDI-SALES 360° System Build Version: [${APP_VERSION}] loaded.`);
 
 // [보안] 클라이언트 PIN 인증 제거 — Supabase Auth 이메일+비밀번호 인증으로 대체
 // [보안] 정적 DB 파일(sales_database.js/json, erp_customers.json, erp_products.json) 배포 제거 — 로그인 후 Supabase Cloud 전용 로드
-const DB_STORAGE_KEY = "JUN_SALES_DB_PERSISTED_V24_JUN_V1_048";
+const DB_STORAGE_KEY = "JUN_SALES_DB_PERSISTED_V25_JUN_V1_049";
 const SUPABASE_URL = "https://hkvguhttmxclyaeskznk.supabase.co";
 const SUPABASE_KEY = "sb_publishable_qZvInHl5ds9HXTJ_cMF7-g_0P-SefMJ";
 
@@ -659,24 +659,29 @@ async function fetchAllTableRows(client, tableName, orderCol = null) {
 }
 
 // Cloud Async Fetcher from Supabase
+// [Egress 최적화] 최초 로그인 및 수동 새로고침 시에만 전체 테이블 로드.
+// 백그라운드 주기(5분)에서는 탭이 활성 상태일 때만 신규 일지(id > maxId) + 발주큐 버전(26B)만 증분 조회.
+let _isFetchingSupabase = false;
+let _erpProductsLoadedOnce = false;
+let _lastFullSyncAt = 0;
+let _lastSmartOrderVer = null;
+
 async function fetchLatestFromSupabase(showToastOnManual = false) {
   const client = getSupabaseClient();
   if (!client) {
     console.warn('Supabase client not ready or network offline.');
     return;
   }
+  if (!showToastOnManual && document.hidden) {
+    return; // 비활성 탭/화면 꺼짐 상태에서는 트래픽 0 유지
+  }
+  if (_isFetchingSupabase) return;
+  if (!showToastOnManual && _lastFullSyncAt && (Date.now() - _lastFullSyncAt) < 10000) {
+    return; // 초기 로그인 직후 onAuthStateChange 중복 호출 방지
+  }
+
+  _isFetchingSupabase = true;
   try {
-    console.log('🔄 Fetching real-time updates from Supabase Cloud...');
-    
-    // Fetch all logs beyond 1,000-row limit (descending by id)
-    const { data: logsData, error: logsErr } = await fetchAllTableRows(client, 'activity_logs', 'id');
-
-    // Fetch all hospitals
-    const { data: hospData, error: hospErr } = await fetchAllTableRows(client, 'hospitals');
-
-    // Fetch all pipeline deals
-    const { data: pipeData, error: pipeErr } = await fetchAllTableRows(client, 'pipeline');
-
     if (!window.SALES_DB) {
       window.SALES_DB = createEmptySalesDB();
     }
@@ -687,7 +692,82 @@ async function fetchLatestFromSupabase(showToastOnManual = false) {
       window.SALES_DB.products = [];
     }
 
-    // Fetch all ERP products from Supabase Cloud (authenticated only — no static erp_products.json needed)
+    const needFullSync = showToastOnManual || !_erpProductsLoadedOnce;
+
+    if (!needFullSync) {
+      // [초경량 증분 동기화] 신규 activity_logs + 발주큐 버전(26B)만 확인
+      const maxLogId = (window.SALES_DB.activity_logs || []).reduce((m, l) => {
+        const n = Number(l && l.id);
+        return Number.isFinite(n) && n > m ? n : m;
+      }, 0);
+
+      const [{ data: newLogs, error: newLogsErr }, { data: verRow }] = await Promise.all([
+        client.from('activity_logs').select('*').gt('id', maxLogId).order('id', { ascending: false }).limit(100),
+        client.from('erp_products').select('price_in').eq('code', '__SMART_ORDER_QUEUE__').limit(1)
+      ]);
+
+      // 발주큐 버전이 변경됐을 때만 큐 갱신
+      const remoteVer = verRow && verRow[0] ? verRow[0].price_in : null;
+      if (remoteVer !== null && remoteVer !== _lastSmartOrderVer) {
+        _lastSmartOrderVer = remoteVer;
+        if (typeof fetchSmartOrderQueueFromSupabase === 'function') {
+          await fetchSmartOrderQueueFromSupabase(false);
+        }
+      }
+
+      // 신규 영업일지가 있을 때만 병합 + 병원/파이프라인 갱신
+      if (!newLogsErr && newLogs && newLogs.length > 0) {
+        const existingIds = new Set((window.SALES_DB.activity_logs || []).map(l => String(l.id)));
+        const trulyNew = newLogs.filter(l => !existingIds.has(String(l.id)));
+        if (trulyNew.length > 0) {
+          window.SALES_DB.activity_logs = [...trulyNew, ...(window.SALES_DB.activity_logs || [])];
+          window.SALES_DB.stats.total_logs = window.SALES_DB.activity_logs.length;
+          const [{ data: hospData, error: hospErr }, { data: pipeData, error: pipeErr }] = await Promise.all([
+            fetchAllTableRows(client, 'hospitals'),
+            fetchAllTableRows(client, 'pipeline')
+          ]);
+          if (!hospErr && hospData && hospData.length > 0) {
+            window.SALES_DB.hospitals = hospData;
+            window.SALES_DB.stats.active_hospitals = hospData.length;
+          }
+          if (!pipeErr && pipeData && pipeData.length > 0) {
+            const deletedKeys = getDeletedDealsRegistry();
+            window.SALES_DB.pipeline = pipeData.filter(d => {
+              if (!d) return false;
+              if (d.id && deletedKeys.has(`id__${d.id}`)) return false;
+              const canonHosp = getCanonicalHospitalKey(d.hospital);
+              const cleanHosp = (d.hospital || '').replace(/\s+/g, '');
+              const pKey = (d.product_id || '').replace(/\s+/g, '');
+              const pNameKey = (d.product_name || '').replace(/\s+/g, '');
+              if (pKey && (deletedKeys.has(`${canonHosp}__${pKey}`) || deletedKeys.has(`${cleanHosp}__${pKey}`))) return false;
+              if (pNameKey && (deletedKeys.has(`${canonHosp}__${pNameKey}`) || deletedKeys.has(`${cleanHosp}__${pNameKey}`))) return false;
+              return true;
+            });
+          }
+          syncHospitalsFromLogs();
+          persistSalesDB();
+          initHeaderMetrics();
+          renderHospitalList();
+          initProductPipelineView();
+          if (selectedHospitalName) renderHospitalDetails(selectedHospitalName);
+          console.log(`⚡ Incremental sync: +${trulyNew.length} new activity_logs`);
+        }
+      }
+      return;
+    }
+
+    console.log('🔄 Fetching full snapshot from Supabase Cloud...');
+    
+    // Fetch all logs beyond 1,000-row limit (descending by id)
+    const { data: logsData, error: logsErr } = await fetchAllTableRows(client, 'activity_logs', 'id');
+
+    // Fetch all hospitals
+    const { data: hospData, error: hospErr } = await fetchAllTableRows(client, 'hospitals');
+
+    // Fetch all pipeline deals
+    const { data: pipeData, error: pipeErr } = await fetchAllTableRows(client, 'pipeline');
+
+    // Fetch all ERP products from Supabase Cloud (최초 로그인 1회 & 수동 새로고침 시에만 로드)
     const { data: allErpProds, error: erpErr } = await fetchAllTableRows(client, 'erp_products');
 
     if (!erpErr && allErpProds && allErpProds.length > 0) {
@@ -695,6 +775,7 @@ async function fetchLatestFromSupabase(showToastOnManual = false) {
       allErpProds.forEach(ep => {
         if (!ep || !ep.code) return;
         if (ep.code === '__SMART_ORDER_QUEUE__') {
+          _lastSmartOrderVer = ep.price_in ?? null;
           if (typeof updateSmartOrderBadgeFromQueue === 'function') {
             updateSmartOrderBadgeFromQueue(ep.keywords || []);
           }
@@ -719,6 +800,7 @@ async function fetchLatestFromSupabase(showToastOnManual = false) {
       window.SALES_DB.products = normalizedProds;
       window.ERP_PRODUCTS_MASTER = normalizedProds;
       erpProductsCache = customList.length > 0 ? [...customList, ...normalizedProds] : normalizedProds;
+      _erpProductsLoadedOnce = true;
     }
 
     if (!logsErr && logsData && logsData.length > 0) {
@@ -758,6 +840,7 @@ async function fetchLatestFromSupabase(showToastOnManual = false) {
     syncHospitalsFromLogs();
 
     // Persist to local cache & refresh active UI
+    _lastFullSyncAt = Date.now();
     persistSalesDB();
     initHeaderMetrics();
     renderHospitalList();
@@ -779,6 +862,8 @@ async function fetchLatestFromSupabase(showToastOnManual = false) {
     }
   } catch(err) {
     console.warn('Supabase fetch error, using local/server fallback:', err);
+  } finally {
+    _isFetchingSupabase = false;
   }
 }
 
@@ -828,7 +913,8 @@ async function checkInitialAuth() {
 function _startSupabaseSync() {
   fetchLatestFromSupabase();
   if (!window._syncInterval) {
-    window._syncInterval = setInterval(() => fetchLatestFromSupabase(false), 20000);
+    // [Egress 최적화] 20초 전체 조회 -> 5분(300초) 증분 조회 (비활성 탭 자동 일시중지)
+    window._syncInterval = setInterval(() => fetchLatestFromSupabase(false), 300000);
   }
 }
 
@@ -837,6 +923,8 @@ function _stopSupabaseSync() {
     clearInterval(window._syncInterval);
     window._syncInterval = null;
   }
+  _erpProductsLoadedOnce = false;
+  _lastFullSyncAt = 0;
 }
 
 async function checkAuthPassword() {
@@ -8822,15 +8910,16 @@ async function saveSmartOrderQueueToSupabase(queueItems) {
   const sb = getSupabaseClient();
   if (!sb) return false;
   try {
+    const ver = Date.now();
     const payload = {
       code: '__SMART_ORDER_QUEUE__',
       name: '[시스템] 스마트 발주 실시간 검수 큐',
       spec: 'SYSTEM_QUEUE',
       vendor: 'JUN_ORDER_BOT',
       category: 'SYSTEM',
-      keywords: queueItems,
+      keywords: queueItems.slice(0, 15),
       aliases: [],
-      price_in: 0,
+      price_in: ver,
       price_out: 0
     };
     const { error } = await sb.from('erp_products').upsert([payload], { onConflict: 'code' });
@@ -8838,7 +8927,8 @@ async function saveSmartOrderQueueToSupabase(queueItems) {
       console.warn('saveSmartOrderQueueToSupabase error:', error);
       return false;
     }
-    updateSmartOrderBadgeFromQueue(queueItems);
+    _lastSmartOrderVer = ver;
+    updateSmartOrderBadgeFromQueue(queueItems, true);
     return true;
   } catch (e) {
     console.warn('saveSmartOrderQueueToSupabase exception:', e);
@@ -9283,7 +9373,7 @@ async function submitSmartOrderWebAction(actionStatus) {
     showToast('❌ 발주 취소 요청을 전달했습니다.');
   }
 
-  // Poll every 1.2 seconds for up to 35 tries (42s) to show the live Ecount slip result immediately
+  // Poll every 2.5 seconds for up to 18 tries (45s) to show the live Ecount slip result while minimizing egress
   if (smartOrderPollTimer) clearInterval(smartOrderPollTimer);
   let tries = 0;
   smartOrderPollTimer = setInterval(async () => {
@@ -9303,11 +9393,11 @@ async function submitSmartOrderWebAction(actionStatus) {
         showToast(`✅ ${updated.result_msg || '슬랙 초안 및 사전 갱신이 완료되었습니다!'}`, 4000);
       }
     }
-    if (tries >= 35) {
+    if (tries >= 18) {
       clearInterval(smartOrderPollTimer);
       smartOrderPollTimer = null;
     }
-  }, 1200);
+  }, 2500);
 }
 
 // URL 파라미터(?order_ts=... 또는 ?tab=order-review)로 접속 시 자동으로 스마트 발주 검수창 오픈
