@@ -1,10 +1,10 @@
-const APP_VERSION = "jun-V1-051";
+const APP_VERSION = "jun-V1-052";
 window.APP_VERSION = APP_VERSION;
 console.log(`🩺 [JUN MEDICAL] MEDI-SALES 360° System Build Version: [${APP_VERSION}] loaded.`);
 
 // [보안] 클라이언트 PIN 인증 제거 — Supabase Auth 이메일+비밀번호 인증으로 대체
 // [보안] 정적 DB 파일(sales_database.js/json, erp_customers.json, erp_products.json) 배포 제거 — 로그인 후 Supabase Cloud 전용 로드
-const DB_STORAGE_KEY = "JUN_SALES_DB_PERSISTED_V27_JUN_V1_051";
+const DB_STORAGE_KEY = "JUN_SALES_DB_PERSISTED_V28_JUN_V1_052";
 const SUPABASE_URL = "https://hkvguhttmxclyaeskznk.supabase.co";
 const SUPABASE_KEY = "sb_publishable_qZvInHl5ds9HXTJ_cMF7-g_0P-SefMJ";
 
@@ -1604,8 +1604,22 @@ async function handleDropToHospitalStatus(e, targetStatus) {
 
   if (deal.status === targetStatus) return;
 
+  const prevStatus = deal.status;
   deal.status = targetStatus;
   deal.last_date = new Date().toISOString().slice(0, 10).replace(/-/g, '/');
+
+  const statusToActionMap = {
+    '제품소개·영업중': '제품설명·소개',
+    '견적·도입협의': '견적·협의',
+    '신규접촉·타겟발굴': '제품설명·소개',
+    '소모품 샘플': '소모품 샘플',
+    '의료장비 데모': '의료장비 데모',
+    '데모·샘플평가': '소모품 샘플',
+    '도입완료·납품': '납품·설치',
+    'A/S접수·처리': 'A/S·클레임'
+  };
+  const mappedAction = statusToActionMap[targetStatus] || '';
+  if (mappedAction) deal.latest_action = mappedAction;
 
   if (targetStatus === '의료장비 데모' || targetStatus === '소모품 샘플' || targetStatus === '데모·샘플평가') {
     deal.demo_info = { date: deal.last_date, note: `칸반에서 [${targetStatus}] 평가로 이동`, status: '평가진행중' };
@@ -1620,18 +1634,58 @@ async function handleDropToHospitalStatus(e, targetStatus) {
     }
   } else if (targetStatus === 'A/S접수·처리') {
     deal.as_info = { date: deal.last_date, note: '칸반에서 A/S 접수로 이동', status: '접수/진행중' };
+  } else if (deal.demo_info && String(deal.demo_info.status || '').includes('진행')) {
+    deal.demo_info = { ...deal.demo_info, status: '회수/종료' };
   }
 
-  // Recalculate stats & re-render
+  // [히스토리 연동] 위쪽 품목 카드를 이동하면 해당 품목의 가장 최근 일지(activity_log)의 활동유형도 함께 동기화
+  let syncedLog = null;
+  if (mappedAction && targetStatus !== '영업실패·보류') {
+    const canonHosp = getCanonicalHospitalKey(hospital);
+    const matchingLogs = (window.SALES_DB.activity_logs || [])
+      .filter(l => {
+        if (!l) return false;
+        const sameHosp = (getCanonicalHospitalKey(l.hospital) === canonHosp || (l.hospital || '').replace(/\s+/g, '') === cleanHosp);
+        if (!sameHosp) return false;
+        const sameProd = (l.product_code && deal.product_id && l.product_code === deal.product_id) ||
+                         (Array.isArray(l.products) && l.products.some(p => String(p).includes(deal.product_id || deal.product_name)));
+        return sameProd;
+      })
+      .sort((a, b) => normalizeStandardDate(b.date).localeCompare(normalizeStandardDate(a.date)) || (Number(b.id || 0) - Number(a.id || 0)));
+
+    if (matchingLogs.length > 0 && matchingLogs[0].action_type !== mappedAction) {
+      syncedLog = matchingLogs[0];
+      syncedLog.action_type = mappedAction;
+      if (syncedLog.title && /^\[[^\]]+\]/.test(syncedLog.title)) {
+        syncedLog.title = syncedLog.title.replace(/^\[[^\]]+\]/, `[${mappedAction}]`);
+      }
+    }
+  }
+
+  // Recalculate stats & re-render (좌측 병원 배지 + 우측 상단 + 하단 히스토리 전부 즉시 갱신)
   recalcGlobalStats();
   syncHospitalsFromLogs();
   persistSalesDB();
   initHeaderMetrics();
+  renderHospitalList();
   selectHospital(hospital);
-  showToast(`✨ [${hospital}] '${deal.product_name}' 상태가 '${targetStatus}'(으)로 이동되었습니다!`);
+  initProductPipelineView();
+  showToast(`✨ [${hospital}] '${deal.product_name}' 상태가 '${targetStatus}'(으)로 이동되었습니다!${syncedLog ? ' (최신 히스토리 반영됨)' : ''}`);
 
-  // Supabase Cloud Sync
-  await syncPipelineDealToCloud(deal);
+  // Supabase Cloud Sync (pipeline + latest activity_log)
+  const syncTasks = [syncPipelineDealToCloud(deal)];
+  const client = getSupabaseClient();
+  if (client && syncedLog && syncedLog.id) {
+    syncTasks.push(
+      client.from('activity_logs')
+        .update({ action_type: syncedLog.action_type, title: syncedLog.title })
+        .eq('id', syncedLog.id)
+        .then(({ error }) => {
+          if (error) console.warn('Supabase activity_log action_type sync error:', error);
+        })
+    );
+  }
+  await Promise.all(syncTasks);
 }
 
 // Deal Editing Modal State
