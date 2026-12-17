@@ -1,10 +1,10 @@
-const APP_VERSION = "jun-V1-050";
+const APP_VERSION = "jun-V1-051";
 window.APP_VERSION = APP_VERSION;
 console.log(`🩺 [JUN MEDICAL] MEDI-SALES 360° System Build Version: [${APP_VERSION}] loaded.`);
 
 // [보안] 클라이언트 PIN 인증 제거 — Supabase Auth 이메일+비밀번호 인증으로 대체
 // [보안] 정적 DB 파일(sales_database.js/json, erp_customers.json, erp_products.json) 배포 제거 — 로그인 후 Supabase Cloud 전용 로드
-const DB_STORAGE_KEY = "JUN_SALES_DB_PERSISTED_V26_JUN_V1_050";
+const DB_STORAGE_KEY = "JUN_SALES_DB_PERSISTED_V27_JUN_V1_051";
 const SUPABASE_URL = "https://hkvguhttmxclyaeskznk.supabase.co";
 const SUPABASE_KEY = "sb_publishable_qZvInHl5ds9HXTJ_cMF7-g_0P-SefMJ";
 
@@ -47,7 +47,7 @@ try {
   localStorage.removeItem("JUN_SALES_DB_PERSISTED_V17_JUN_V1_014");
   localStorage.removeItem("JUN_SALES_DB_PERSISTED_V18_JUN_V1_015");
   localStorage.removeItem("JUN_SALES_DB_PERSISTED_V19_JUN_V1_016");
-} catch(e) {}
+} catch (e) { }
 
 // Slack Realtime Notification Config & Helper
 // [보안 조치] 프론트엔드 코드에 Slack Bot 토큰 하드코딩 금지.
@@ -72,8 +72,8 @@ async function sendSalesLogToSlack(logData) {
     const contact = logData.contact || '원장/실무진';
     const action = logData.action_type || '방문상담';
     const dealStatus = logData.deal_status || logData.stage || '';
-    const productsStr = (logData.products && logData.products.length > 0) 
-      ? logData.products.join(', ') 
+    const productsStr = (logData.products && logData.products.length > 0)
+      ? logData.products.join(', ')
       : (logData.product_name ? `[${logData.product_code || ''}] ${logData.product_name}` : '일반 상담');
     const note = logData.note || logData.title || '내용 없음';
     const date = logData.date || new Date().toISOString().split('T')[0];
@@ -100,7 +100,7 @@ async function sendSalesLogToSlack(logData) {
 
     console.log('✅ Slack Notification Dispatched to #영업일지 channel!');
     return true;
-  } catch(e) {
+  } catch (e) {
     console.warn('Slack send exception:', e);
     return false;
   }
@@ -112,7 +112,7 @@ function getSupabaseClient() {
     try {
       supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
       console.log('⚡ Supabase Cloud Realtime DB Client Initialized!');
-    } catch(e) {
+    } catch (e) {
       console.warn('Supabase initialization warning:', e);
     }
   }
@@ -132,7 +132,7 @@ function persistSalesDB() {
     if (window.SALES_DB) {
       localStorage.setItem(DB_STORAGE_KEY, JSON.stringify(window.SALES_DB));
     }
-  } catch(e) {
+  } catch (e) {
     console.warn('LocalStorage save error:', e);
   }
 }
@@ -200,7 +200,7 @@ function isEquipmentProduct(prodName = '', prodId = '', note = '') {
     .replace(/전달\s*\(회수추적\)/g, '')
     .replace(/wisap\s*insufflator\s*수리요청\s*장비회수/gi, '');
   const txt = `${cleanProdName} ${prodId || ''} ${cleanNote}`.toLowerCase();
-  
+
   // Explicit consumable exclusion overrides
   const CONSUMABLE_KEYWORDS = [
     'curegyn', 'cure gyn', '큐어진', 'lyn-10', 'lyn-05', 'gy_applicator', 'bm5010lj',
@@ -231,8 +231,8 @@ function isEquipmentProduct(prodName = '', prodId = '', note = '') {
   // Equipment Keywords
   const EQUIP_KEYWORDS = [
     ...HARD_EQUIP_KEYWORDS,
-    '장비', '기기', '기계', '본체', '드라이브', 
-    'cutter', 'bur', '인큐베이터', 'bovie', '인퓨전', 
+    '장비', '기기', '기계', '본체', '드라이브',
+    'cutter', 'bur', '인큐베이터', 'bovie', '인퓨전',
     'drill', '드릴', '감시장치', '태아감시', '카트', '스탠드', '0220-220-000', '0350-202-000',
     '대여', '차용', '장비데모'
   ];
@@ -288,10 +288,10 @@ function isDealActiveAS(d) {
 
   const asStatus = ((d.as_info && d.as_info.status) || '').toLowerCase();
   const noteTxt = `${d.latest_note || ''} ${d.as_info ? (d.as_info.note || '') : ''}`.toLowerCase();
-  
+
   // Completed / Resolved checks
   const isCompleted = asStatus.includes('완료') || asStatus.includes('출고') || asStatus.includes('해결') ||
-                      (d.status !== 'A/S접수·처리' && !d.as_info && (noteTxt.includes('출고') || noteTxt.includes('수리완료') || noteTxt.includes('조치완료')));
+    (d.status !== 'A/S접수·처리' && !d.as_info && (noteTxt.includes('출고') || noteTxt.includes('수리완료') || noteTxt.includes('조치완료')));
   return !isCompleted;
 }
 
@@ -337,7 +337,7 @@ function getDeletedDealsRegistry() {
         return new Set(arr);
       }
     }
-  } catch(e) {}
+  } catch (e) { }
   return new Set();
 }
 
@@ -358,7 +358,7 @@ function registerDeletedDeal(hospital, productId, productName, dealId) {
       }
     }
     localStorage.setItem(DELETED_DEALS_KEY, JSON.stringify(Array.from(set)));
-  } catch(e) {}
+  } catch (e) { }
 }
 
 function unregisterDeletedDeal(hospital, productId, productName) {
@@ -377,7 +377,7 @@ function unregisterDeletedDeal(hospital, productId, productName) {
       }
     }
     localStorage.setItem(DELETED_DEALS_KEY, JSON.stringify(Array.from(set)));
-  } catch(e) {}
+  } catch (e) { }
 }
 
 // Automatically ensure every hospital in activity_logs exists in hospitals master table and deduplicate
@@ -422,7 +422,7 @@ function syncHospitalsFromLogs() {
     h.name = stdName;
     if (h.last_activity_date) h.last_activity_date = normalizeStandardDate(h.last_activity_date);
     const canonKey = getCanonicalHospitalKey(stdName);
-    
+
     if (!uniqueHospMap.has(canonKey)) {
       uniqueHospMap.set(canonKey, h);
     } else {
@@ -524,10 +524,10 @@ function syncHospitalsFromLogs() {
   // 3-1. Ensure all A/S logs in activity_logs are represented as active A/S deals in pipeline & A/S Control Center
   (window.SALES_DB.activity_logs || []).forEach(log => {
     if (!log || !log.hospital) return;
-    const isASLog = (log.action_type === 'A/S·클레임') || 
-                    ((log.title || '').includes('A/S')) || 
-                    ((log.note || '').includes('[긴급 A/S 접수]')) || 
-                    ((log.note || '').includes('A/S 요청'));
+    const isASLog = (log.action_type === 'A/S·클레임') ||
+      ((log.title || '').includes('A/S')) ||
+      ((log.note || '').includes('[긴급 A/S 접수]')) ||
+      ((log.note || '').includes('A/S 요청'));
     if (!isASLog) return;
 
     const stdName = normalizeHospitalName(log.hospital);
@@ -605,7 +605,7 @@ function syncHospitalsFromLogs() {
     if (logs.length > 0) {
       const sortedLogs = [...logs].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
       h.last_activity_date = sortedLogs[0].date || h.last_activity_date;
-      
+
       const reps = new Set(Array.isArray(h.sales_reps) ? h.sales_reps : (h.sales_rep ? [h.sales_rep] : []));
       logs.forEach(l => { if (l.sales_rep) reps.add(l.sales_rep); });
       h.sales_reps = Array.from(reps);
@@ -620,12 +620,12 @@ function syncHospitalsFromLogs() {
 
     const deals = (window.SALES_DB.pipeline || []).filter(d => getCanonicalHospitalKey(d.hospital) === canonKey);
     h.won_count = deals.filter(d => d.status === '도입완료·납품').length;
-    
+
     // Split Equipment Demo vs Disposable Sample
     const activeDemoDeals = deals.filter(isActiveDemoOrSampleDeal);
     h.demo_count = activeDemoDeals.filter(d => isEquipmentProduct(d.product_name, d.product_id, d.latest_note)).length;
     h.sample_count = activeDemoDeals.filter(d => !isEquipmentProduct(d.product_name, d.product_id, d.latest_note)).length;
-    
+
     h.as_count = deals.filter(isDealActiveAS).length;
     h.fail_count = deals.filter(d => d.status === '영업실패·보류').length;
   });
@@ -758,7 +758,7 @@ async function fetchLatestFromSupabase(showToastOnManual = false) {
     }
 
     console.log('🔄 Fetching full snapshot from Supabase Cloud...');
-    
+
     // Fetch all logs beyond 1,000-row limit (descending by id)
     const { data: logsData, error: logsErr } = await fetchAllTableRows(client, 'activity_logs', 'id');
 
@@ -829,7 +829,7 @@ async function fetchLatestFromSupabase(showToastOnManual = false) {
         const cleanHosp = (d.hospital || '').replace(/\s+/g, '');
         const pKey = (d.product_id || '').replace(/\s+/g, '');
         const pNameKey = (d.product_name || '').replace(/\s+/g, '');
-        
+
         if (pKey && (deletedKeys.has(`${canonHosp}__${pKey}`) || deletedKeys.has(`${cleanHosp}__${pKey}`))) return false;
         if (pNameKey && (deletedKeys.has(`${canonHosp}__${pNameKey}`) || deletedKeys.has(`${cleanHosp}__${pNameKey}`))) return false;
         return true;
@@ -861,7 +861,7 @@ async function fetchLatestFromSupabase(showToastOnManual = false) {
     if (showToastOnManual) {
       showToast(`☁️ 클라우드 실시간 동기화 완료 (${logsData?.length || 0}개 일지 수신)`);
     }
-  } catch(err) {
+  } catch (err) {
     console.warn('Supabase fetch error, using local/server fallback:', err);
   } finally {
     _isFetchingSupabase = false;
@@ -971,7 +971,7 @@ async function checkAuthPassword() {
 async function signOutUser() {
   const sb = getSupabaseClient();
   if (sb) await sb.auth.signOut();
-  try { localStorage.removeItem(DB_STORAGE_KEY); } catch (e) {}
+  try { localStorage.removeItem(DB_STORAGE_KEY); } catch (e) { }
   window.SALES_DB = createEmptySalesDB();
   window.ERP_PRODUCTS_MASTER = [];
   window.ERP_CUSTOMERS_MASTER = [];
@@ -990,7 +990,7 @@ async function signOutUser() {
 // Switch Main Navigation Tabs
 function switchTab(tabId) {
   currentTab = tabId;
-  
+
   // Header desktop nav buttons
   document.querySelectorAll('.nav-tab').forEach(btn => {
     btn.classList.remove('active');
@@ -1044,12 +1044,12 @@ function initHeaderMetrics() {
   const logs = (window.SALES_DB && window.SALES_DB.activity_logs) ? window.SALES_DB.activity_logs : [];
 
   const activeAsCount = getActiveASDeals(pipe).length;
-  
+
   // Split Equipment Demo vs Disposable Sample
   const allActiveDemos = pipe.filter(isActiveDemoOrSampleDeal);
   const activeDemosCount = allActiveDemos.filter(d => isEquipmentProduct(d.product_name, d.product_id, d.latest_note)).length;
   const activeSamplesCount = allActiveDemos.filter(d => !isEquipmentProduct(d.product_name, d.product_id, d.latest_note)).length;
-  
+
   const wonDealsCount = pipe.filter(d => d.status === '도입완료·납품').length;
   const progressDealsCount = pipe.filter(d => !isActiveDemoOrSampleDeal(d) && (d.status === '제품소개·영업중' || d.status.includes('영업중') || d.status.includes('견적') || d.status.includes('관계관리') || d.status.includes('신규접촉'))).length;
 
@@ -1074,7 +1074,7 @@ function initHeaderMetrics() {
     total_logs: logs.length,
     total_deals: pipe.length
   };
-  
+
   const elTotalHosp = document.getElementById('kpi-total-hospitals');
   if (elTotalHosp) elTotalHosp.textContent = stats.total_hospitals;
   const elActiveDemos = document.getElementById('kpi-active-demos');
@@ -1089,7 +1089,7 @@ function initHeaderMetrics() {
   if (elProgressDeals) elProgressDeals.textContent = stats.progress_deals;
   const elTotalLogs = document.getElementById('kpi-total-logs');
   if (elTotalLogs) elTotalLogs.textContent = stats.total_logs;
-  
+
   const elHeaderAs = document.getElementById('header-as-val');
   if (elHeaderAs) elHeaderAs.textContent = `${stats.active_as}건`;
   const elHeaderDemo = document.getElementById('header-demo-val');
@@ -1175,10 +1175,10 @@ function renderHospitalList() {
   const container = document.getElementById('hospital-list-container');
   const bannerWrap = document.getElementById('kpi-active-banner-wrap');
   const query = (document.getElementById('hospital-search-input')?.value || '').trim().toLowerCase();
-  
+
   const clearBtn = document.getElementById('hospital-search-clear');
   if (clearBtn) clearBtn.style.display = query ? 'block' : 'none';
-  
+
   // Render KPI Active Filter Banner if active
   if (bannerWrap) {
     if (selectedKpiFilter !== 'all') {
@@ -1214,9 +1214,9 @@ function renderHospitalList() {
     const salesReps = Array.isArray(h.sales_reps) ? h.sales_reps : (h.sales_rep ? [h.sales_rep] : []);
     const hospName = h.name || '';
     const cleanHospName = hospName.replace(/\s+/g, '');
-    
-    const matchQuery = !query || 
-      hospName.toLowerCase().includes(query) || 
+
+    const matchQuery = !query ||
+      hospName.toLowerCase().includes(query) ||
       cleanHospName.toLowerCase().includes(cleanQuery) ||
       (h.region || '').toLowerCase().includes(query) ||
       contacts.some(c => (c || '').toLowerCase().includes(query) || (c || '').replace(/\s+/g, '').toLowerCase().includes(cleanQuery)) ||
@@ -1253,7 +1253,7 @@ function renderHospitalList() {
   filtered.sort(compareHospitalVisitDate);
 
   container.innerHTML = '';
-  
+
   if (filtered.length === 0) {
     container.innerHTML = `<div style="color:var(--text-muted); font-size:0.8rem; text-align:center; padding:24px;">해당 조건의 병원이 없습니다.</div>`;
     return;
@@ -1275,13 +1275,16 @@ function renderHospitalList() {
     // Check flags for this hospital
     const deals = window.SALES_DB.pipeline.filter(d => getCanonicalHospitalKey(d.hospital) === canonKey);
     const hasAS = deals.some(isDealActiveAS);
-    
+
     const activeDemoDeals = deals.filter(isActiveDemoOrSampleDeal);
     const hasEquipDemo = activeDemoDeals.some(d => isEquipmentProduct(d.product_name, d.product_id, d.latest_note));
     const hasSample = activeDemoDeals.some(d => !isEquipmentProduct(d.product_name, d.product_id, d.latest_note));
 
     const hasWon = deals.some(d => d.status === '도입완료·납품');
+    const hasQuote = deals.some(d => !isActiveDemoOrSampleDeal(d) && (d.status === '견적·도입협의' || d.status === '견적서제출·협의' || (d.status || '').includes('견적')));
+    const hasActiveSales = deals.some(d => !isActiveDemoOrSampleDeal(d) && (d.status === '제품소개·영업중' || d.status === '신규접촉·타겟발굴' || d.status === '관계관리·접촉' || d.status === '접촉·니즈파악' || (d.status || '').includes('영업중')));
     const hasLost = deals.some(d => d.status === '영업실패·보류');
+    const hasAnyActiveOrWon = hasAS || hasEquipDemo || hasSample || hasWon || hasQuote || hasActiveSales;
 
     const isCurrentActive = canonKey === getCanonicalHospitalKey(selectedHospitalName);
 
@@ -1289,13 +1292,15 @@ function renderHospitalList() {
     item.className = `hospital-item ${isCurrentActive ? 'active' : ''}`;
     item.setAttribute('data-hosp-key', canonKey);
     item.onclick = () => selectHospital(h.name);
-    
+
     let badgesHtml = '';
     if (hasAS) badgesHtml += `<span class="mini-badge badge-as">🚨 A/S접수</span>`;
     if (hasEquipDemo) badgesHtml += `<span class="mini-badge" style="background:rgba(245,158,11,0.18); color:#f59e0b; border:1px solid rgba(245,158,11,0.4);">🔬 장비데모</span>`;
     if (hasSample) badgesHtml += `<span class="mini-badge" style="background:rgba(56,189,248,0.18); color:#38bdf8; border:1px solid rgba(56,189,248,0.4);">🧪 소모품샘플</span>`;
+    if (hasQuote) badgesHtml += `<span class="mini-badge" style="background:rgba(168,85,247,0.18); color:#c084fc; border:1px solid rgba(168,85,247,0.45);">🟣 견적·협의</span>`;
     if (hasWon) badgesHtml += `<span class="mini-badge badge-won">🟢 정기납품</span>`;
-    if (hasLost) badgesHtml += `<span class="mini-badge badge-lost">⚪ 보류/실패</span>`;
+    if (hasActiveSales) badgesHtml += `<span class="mini-badge" style="background:rgba(59,130,246,0.18); color:#60a5fa; border:1px solid rgba(59,130,246,0.4);">🔵 영업중</span>`;
+    if (hasLost && !hasAnyActiveOrWon) badgesHtml += `<span class="mini-badge badge-lost">⚪ 보류/실패</span>`;
 
     const repStr = Array.isArray(h.sales_reps) ? h.sales_reps.join(', ') : (h.sales_rep || '미정');
     const dateStr = h.last_activity_date || h.last_visit || '-';
@@ -1323,7 +1328,7 @@ function renderHospitalList() {
 function selectHospital(hospName) {
   selectedHospitalName = hospName;
   const targetKey = getCanonicalHospitalKey(hospName);
-  
+
   // Highlight active in list
   document.querySelectorAll('.hospital-item').forEach(el => {
     if (el.getAttribute('data-hosp-key') === targetKey) {
@@ -1332,7 +1337,7 @@ function selectHospital(hospName) {
       el.classList.remove('active');
     }
   });
-  
+
   renderHospitalDetails(hospName);
 }
 
@@ -1358,7 +1363,7 @@ function renderHospitalDetails(hospName) {
 
   // 2. Fetch Deals & AS Alerts (Canonical matching)
   const deals = window.SALES_DB.pipeline.filter(d => getCanonicalHospitalKey(d.hospital) === canonKey);
-  
+
   // Urgent A/S check (완료되지 않은 미결 A/S 접수/진행 건 표시)
   const asDeal = deals.find(isDealActiveAS);
   const asAlertBox = document.getElementById('detail-as-alert');
@@ -1426,7 +1431,7 @@ function renderProductMatrixSection(type, items) {
     const row = document.createElement('div');
     row.draggable = true;
     row.title = '마우스로 드래그하여 다른 상태로 이동하거나 클릭하여 수정';
-    
+
     // Drag events
     row.ondragstart = (e) => handleDragStart(e, d.hospital, d.product_id);
     row.ondragend = (e) => handleDragEnd(e);
@@ -1436,7 +1441,7 @@ function renderProductMatrixSection(type, items) {
         openEditModal(d);
       }
     };
-    
+
     // Compact representation for Failed / Lost items
     if (type === 'lost') {
       row.className = 'product-row product-matrix-card lost-compact';
@@ -1545,7 +1550,7 @@ async function syncPipelineDealToCloud(deal) {
         deal.id = data[0].id;
       }
     }
-  } catch(err) {
+  } catch (err) {
     console.warn('Supabase pipeline sync exception:', err);
   }
 }
@@ -1588,11 +1593,11 @@ async function handleDropToHospitalStatus(e, targetStatus) {
   if (!dragData) {
     try {
       dragData = JSON.parse(e.dataTransfer.getData('text/plain'));
-    } catch(err) {}
+    } catch (err) { }
   }
   if (!dragData) return;
   const { hospital, productId } = dragData;
-  
+
   const cleanHosp = (hospital || '').replace(/\s+/g, '');
   const deal = window.SALES_DB.pipeline.find(d => (d.hospital || '').replace(/\s+/g, '') === cleanHosp && (d.product_id === productId || d.product_name === productId));
   if (!deal) return;
@@ -1601,7 +1606,7 @@ async function handleDropToHospitalStatus(e, targetStatus) {
 
   deal.status = targetStatus;
   deal.last_date = new Date().toISOString().slice(0, 10).replace(/-/g, '/');
-  
+
   if (targetStatus === '의료장비 데모' || targetStatus === '소모품 샘플' || targetStatus === '데모·샘플평가') {
     deal.demo_info = { date: deal.last_date, note: `칸반에서 [${targetStatus}] 평가로 이동`, status: '평가진행중' };
     deal.fail_reasons = [];
@@ -1635,7 +1640,7 @@ let currentEditingDeal = null;
 function openEditModal(deal) {
   currentEditingDeal = deal;
   const modal = document.getElementById('edit-deal-modal');
-  
+
   document.getElementById('modal-hosp-name').value = deal.hospital;
   const newHospInput = document.getElementById('modal-deal-new-hospital');
   if (newHospInput) newHospInput.value = '';
@@ -1652,15 +1657,15 @@ function openEditModal(deal) {
   const skuSelect = document.getElementById('modal-sku-select');
   const skuTitle = document.getElementById('modal-sku-title');
   const skuBadge = document.getElementById('modal-sku-edi-badge');
-  
-  const isSheetProduct = deal.product_id === 'GROUP-SEJONG-SHEET' || 
-                        deal.product_id.startsWith('SD-GUDT') || 
-                        deal.product_id.startsWith('SD-GSHD') ||
-                        (deal.product_name && deal.product_name.includes('소공포'));
-                        
-  const isPenkoProduct = deal.product_id === 'GROUP-PENKO-SWORD' || 
-                        deal.product_id.startsWith('PK-') ||
-                        (deal.product_name && (deal.product_name.includes('펜코') || deal.product_name.includes('서지 소드') || deal.product_name.includes('서지소드') || deal.product_name.includes('나이프')));
+
+  const isSheetProduct = deal.product_id === 'GROUP-SEJONG-SHEET' ||
+    deal.product_id.startsWith('SD-GUDT') ||
+    deal.product_id.startsWith('SD-GSHD') ||
+    (deal.product_name && deal.product_name.includes('소공포'));
+
+  const isPenkoProduct = deal.product_id === 'GROUP-PENKO-SWORD' ||
+    deal.product_id.startsWith('PK-') ||
+    (deal.product_name && (deal.product_name.includes('펜코') || deal.product_name.includes('서지 소드') || deal.product_name.includes('서지소드') || deal.product_name.includes('나이프')));
 
   if (isSheetProduct && skuBox && skuSelect) {
     skuBox.style.display = 'block';
@@ -1772,10 +1777,10 @@ function onModalSkuSelectChange(selectEl) {
     }
     return;
   }
-  
-  const found = (window.ERP_PRODUCTS_MASTER || []).find(p => p.code === code) || 
-                (window.SALES_DB.products || []).find(p => p.id === code);
-                
+
+  const found = (window.ERP_PRODUCTS_MASTER || []).find(p => p.code === code) ||
+    (window.SALES_DB.products || []).find(p => p.id === code);
+
   const pName = found ? found.name : `[선택규격] (${code})`;
   document.getElementById('modal-deal-new-product-id').value = code;
   document.getElementById('modal-prod-name').value = `${pName} (${code})`;
@@ -1785,7 +1790,7 @@ function onModalSkuSelectChange(selectEl) {
 function normalizeFullWidthToHalfWidth(str) {
   if (!str) return '';
   return str.replace(/[\uff01-\uff5e]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xfee0))
-            .replace(/\u3000/g, ' ');
+    .replace(/\u3000/g, ' ');
 }
 
 function toggleDealHospitalSearchBox() {
@@ -1887,18 +1892,18 @@ function searchErpProductsForDeal(query) {
   const container = document.getElementById('deal-product-search-results');
   const normQ = normalizeFullWidthToHalfWidth(query).trim().toLowerCase();
   const cleanQ = normQ.replace(/[\s\-_]/g, '');
-  
-  const rawMaster = (window.ERP_PRODUCTS_MASTER && window.ERP_PRODUCTS_MASTER.length > 0) 
-                  ? window.ERP_PRODUCTS_MASTER 
-                  : (window.SALES_DB ? window.SALES_DB.products : []) || [];
-  
+
+  const rawMaster = (window.ERP_PRODUCTS_MASTER && window.ERP_PRODUCTS_MASTER.length > 0)
+    ? window.ERP_PRODUCTS_MASTER
+    : (window.SALES_DB ? window.SALES_DB.products : []) || [];
+
   // Filter out discontinued items (USE_BY != 'N')
   const master = rawMaster.filter(p => {
     if (p.use_by === 'N' || p.use_by === 'n' || p.is_active === false) return false;
     if (p.status && (p.status.includes('중단') || p.status.includes('중지'))) return false;
     return true;
   });
-  
+
   let matches = master;
   if (normQ) {
     matches = master.filter(p => {
@@ -1908,26 +1913,26 @@ function searchErpProductsForDeal(query) {
       const pVendor = (p.vendor || '').toLowerCase();
       const pEdi = (p.edi || '').toLowerCase();
       const pKeywords = (p.keywords || []).map(k => String(k).toLowerCase());
-      
+
       const cleanCode = pCode.replace(/[\s\-_]/g, '');
       const cleanName = pName.replace(/[\s\-_]/g, '');
       const cleanSpec = pSpec.replace(/[\s\-_]/g, '');
 
       return pCode.includes(normQ) ||
-             pName.includes(normQ) ||
-             pSpec.includes(normQ) ||
-             pVendor.includes(normQ) ||
-             pEdi.includes(normQ) ||
-             cleanCode.includes(cleanQ) ||
-             cleanName.includes(cleanQ) ||
-             cleanSpec.includes(cleanQ) ||
-             pKeywords.some(k => k.includes(normQ) || k.replace(/[\s\-_]/g, '').includes(cleanQ));
+        pName.includes(normQ) ||
+        pSpec.includes(normQ) ||
+        pVendor.includes(normQ) ||
+        pEdi.includes(normQ) ||
+        cleanCode.includes(cleanQ) ||
+        cleanName.includes(cleanQ) ||
+        cleanSpec.includes(cleanQ) ||
+        pKeywords.some(k => k.includes(normQ) || k.replace(/[\s\-_]/g, '').includes(cleanQ));
     });
   }
 
   container.innerHTML = '';
   const top25 = matches.slice(0, 25);
-  
+
   if (top25.length === 0) {
     container.innerHTML = `<div style="color:var(--text-muted); font-size:0.75rem; padding:12px; text-align:center;">일치하는 4,069개 ERP 품목이 없습니다.</div>`;
     return;
@@ -2041,7 +2046,7 @@ async function deleteCurrentDeal() {
         await client.from('pipeline').delete().eq('hospital', canonKey).eq('product_id', prodId);
       }
       console.log(`⚡ Deleted [${hosp}] ${prodName} (${prodId}) from Supabase pipeline successfully.`);
-    } catch(err) {
+    } catch (err) {
       console.warn('Supabase cloud delete error:', err);
     }
   }
@@ -2057,7 +2062,7 @@ async function saveModalChanges() {
   const newNote = document.getElementById('modal-note-input').value.trim();
   const newProductId = document.getElementById('modal-deal-new-product-id').value;
   const newHospital = document.getElementById('modal-deal-new-hospital')?.value;
-  
+
   const selectedReasons = [];
   document.querySelectorAll('input[name="modal_reason"]:checked').forEach(cb => {
     selectedReasons.push(cb.value);
@@ -2143,7 +2148,7 @@ async function saveModalChanges() {
   renderProductPipeline(selectedProductId);
   renderASControlCenter();
   renderDemoTracker();
-  
+
   persistSalesDB();
   closeEditModal();
 
@@ -2173,7 +2178,7 @@ function openGlobalProductRemapModal() {
 
   document.getElementById('global-remap-search-input').value = '';
   document.getElementById('global-remap-selected-preview').style.display = 'none';
-  
+
   const applyBtn = document.getElementById('btn-apply-global-remap');
   applyBtn.disabled = true;
   applyBtn.style.opacity = '0.5';
@@ -2196,9 +2201,9 @@ function searchErpProductsForGlobalRemap(query) {
   const container = document.getElementById('global-remap-results-container');
   const q = query.trim().toLowerCase();
 
-  const master = (window.ERP_PRODUCTS_MASTER && window.ERP_PRODUCTS_MASTER.length > 0) 
-                  ? window.ERP_PRODUCTS_MASTER 
-                  : (window.SALES_DB ? window.SALES_DB.products : []) || [];
+  const master = (window.ERP_PRODUCTS_MASTER && window.ERP_PRODUCTS_MASTER.length > 0)
+    ? window.ERP_PRODUCTS_MASTER
+    : (window.SALES_DB ? window.SALES_DB.products : []) || [];
   const activeProds = master.filter(p => {
     if (p.use_by === 'N' || p.use_by === 'n' || p.is_active === false) return false;
     if (p.status && (p.status.includes('중단') || p.status.includes('중지'))) return false;
@@ -2206,7 +2211,7 @@ function searchErpProductsForGlobalRemap(query) {
   });
   let matches = activeProds;
   if (q) {
-    matches = activeProds.filter(p => 
+    matches = activeProds.filter(p =>
       p.name.toLowerCase().includes(q) ||
       (p.id && p.id.toLowerCase().includes(q)) ||
       (p.spec && p.spec.toLowerCase().includes(q)) ||
@@ -2228,7 +2233,7 @@ function searchErpProductsForGlobalRemap(query) {
     item.style.cssText = 'padding:8px 12px; background:rgba(255,255,255,0.04); border:1px solid var(--border-glass); border-radius:6px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; transition:background 0.2s;';
     item.onmouseenter = () => item.style.background = 'rgba(59,130,246,0.15)';
     item.onmouseleave = () => item.style.background = 'rgba(255,255,255,0.04)';
-    
+
     item.innerHTML = `
       <div>
         <strong style="color:#fff; font-size:0.85rem;">${escapeHtml(p.name)}</strong>
@@ -2348,7 +2353,7 @@ function renderHospitalTimeline(logs) {
   function createTimelineItem(log) {
     const item = document.createElement('div');
     item.className = 'timeline-item';
-    
+
     let actionBadgeColor = 'var(--accent-blue)';
     if (log.action_type === 'A/S·클레임') actionBadgeColor = 'var(--accent-rose)';
     if (log.action_type === '샘플·데모') actionBadgeColor = 'var(--accent-amber)';
@@ -2424,7 +2429,7 @@ function renderHospitalTimeline(logs) {
 
       deliveryLogs.forEach(log => container.appendChild(createDeliveryCard(log)));
     }
-  } 
+  }
   // 2. Filter: Delivery Only
   else if (currentTimelineFilter === 'delivery') {
     if (deliveryLogs.length === 0) {
@@ -2432,7 +2437,7 @@ function renderHospitalTimeline(logs) {
     } else {
       deliveryLogs.forEach(log => container.appendChild(createDeliveryCard(log)));
     }
-  } 
+  }
   // 3. Filter: All (Combined chronological)
   else {
     currentHospitalLogs.forEach(log => container.appendChild(createTimelineItem(log)));
@@ -2445,18 +2450,18 @@ function renderHospitalTimeline(logs) {
 let currentEditingLog = null;
 
 function openEditLogModal(hospName, date, title) {
-  const log = window.SALES_DB.activity_logs.find(l => 
+  const log = window.SALES_DB.activity_logs.find(l =>
     l.hospital === hospName && l.date === date && l.title === title
   );
   if (!log) return;
   currentEditingLog = log;
 
   const modal = document.getElementById('edit-log-modal');
-  
+
   // Populate Hospital dropdown
   const selectEl = document.getElementById('modal-log-hospital-select');
   selectEl.innerHTML = '';
-  
+
   // Option 1: Add new hospital option
   const newOpt = document.createElement('option');
   newOpt.value = '__NEW__';
@@ -2506,7 +2511,7 @@ let draggedASDeal = null;
 function renderASControlCenter() {
   const query = (document.getElementById('as-search-input')?.value || '').trim().toLowerCase();
   const pipe = (window.SALES_DB && window.SALES_DB.pipeline) ? window.SALES_DB.pipeline : [];
-  
+
   // Find only legitimate A/S related equipment deals (including resolved/completed ones in stage 6)
   const asDeals = pipe.filter(d => {
     const hasActiveAS = (d.status === 'A/S접수·처리') || (d.as_info && d.as_info.status);
@@ -2515,10 +2520,10 @@ function renderASControlCenter() {
     if (query) {
       const q = query.replace(/\s+/g, '');
       const match = (d.hospital || '').toLowerCase().includes(query) ||
-                    (d.hospital || '').replace(/\s+/g, '').toLowerCase().includes(q) ||
-                    (d.product_name || '').toLowerCase().includes(query) ||
-                    (d.latest_note || '').toLowerCase().includes(query) ||
-                    (d.sales_rep || '').toLowerCase().includes(query);
+        (d.hospital || '').replace(/\s+/g, '').toLowerCase().includes(q) ||
+        (d.product_name || '').toLowerCase().includes(query) ||
+        (d.latest_note || '').toLowerCase().includes(query) ||
+        (d.sales_rep || '').toLowerCase().includes(query);
       if (!match) return false;
     }
     return true;
@@ -2540,7 +2545,7 @@ function renderASControlCenter() {
 
   sortedASDeals.forEach(d => {
     const hospKey = (d.hospital || '').replace(/\s+/g, '').toLowerCase();
-    
+
     // Normalize equipment category keyword
     const pStr = `${d.product_id || ''} ${d.product_name || ''} ${d.latest_note || ''}`.toLowerCase();
     let equipGroup = 'general';
@@ -2573,10 +2578,10 @@ function renderASControlCenter() {
   // Classify deals into 6 stages
   dedupedASDeals.forEach(d => {
     let stage = '접수완료';
-    
+
     // 1. Strict priority to explicit as_info status
     const asStatus = (d.as_info && d.as_info.status) ? d.as_info.status.toLowerCase() : '';
-    
+
     if (asStatus.includes('완료') || asStatus.includes('출고') || asStatus.includes('해결')) {
       stage = '수리완료';
     } else if (asStatus.includes('견적') || asStatus.includes('협의') || asStatus.includes('컨펌')) {
@@ -2695,7 +2700,7 @@ function handleASDragLeave(e) {
 async function handleASDrop(e, targetStage) {
   e.preventDefault();
   if (e.currentTarget) e.currentTarget.classList.remove('drag-over');
-  
+
   let targetDeal = draggedASDeal;
   if (!targetDeal) {
     try {
@@ -2704,7 +2709,7 @@ async function handleASDrop(e, targetStage) {
         const pipe = (window.SALES_DB && window.SALES_DB.pipeline) ? window.SALES_DB.pipeline : [];
         targetDeal = pipe.find(d => d.hospital === data.hosp && d.product_id === data.prodId);
       }
-    } catch(err) {}
+    } catch (err) { }
   }
   if (!targetDeal) return;
 
@@ -2823,10 +2828,10 @@ function renderDemoTracker() {
     filtered = filtered.filter(item => {
       const d = item.deal;
       return (d.hospital || '').toLowerCase().includes(query) ||
-             (d.hospital || '').replace(/\s+/g, '').toLowerCase().includes(q) ||
-             (d.product_name || '').toLowerCase().includes(query) ||
-             (d.latest_note || '').toLowerCase().includes(query) ||
-             (d.sales_rep || '').toLowerCase().includes(query);
+        (d.hospital || '').replace(/\s+/g, '').toLowerCase().includes(q) ||
+        (d.product_name || '').toLowerCase().includes(query) ||
+        (d.latest_note || '').toLowerCase().includes(query) ||
+        (d.sales_rep || '').toLowerCase().includes(query);
     });
   }
 
@@ -2843,7 +2848,7 @@ function renderDemoTracker() {
     card.style.cursor = 'pointer';
     card.title = '클릭하여 장비 데모 정보 수정 및 삭제';
     card.onclick = () => openEditModal(d);
-    
+
     card.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
         <span class="demo-purpose-tag tag-${item.purpose}">${item.purposeLabel}</span>
@@ -2876,7 +2881,7 @@ async function returnDemoItem(hospital, productId) {
 
   if (confirm(`[${hospital}] '${deal.product_name}' 데모 장비 회수를 완료(입고 처리)하시겠습니까?`)) {
     deal.status = '도입완료·납품';
-    deal.latest_note = `[회수완료] ${new Date().toISOString().slice(0,10)} 장비 회수 입고 처리 완료`;
+    deal.latest_note = `[회수완료] ${new Date().toISOString().slice(0, 10)} 장비 회수 입고 처리 완료`;
     if (deal.demo_info) deal.demo_info.status = '회수완료';
 
     persistSalesDB();
@@ -2888,7 +2893,7 @@ async function returnDemoItem(hospital, productId) {
     if (supabaseClient) {
       try {
         await supabaseClient.from('pipeline').upsert([deal]);
-      } catch(err) {}
+      } catch (err) { }
     }
   }
 }
@@ -2900,7 +2905,7 @@ async function convertDemoToSale(hospital, productId) {
 
   if (confirm(`🎉 [${hospital}] '${deal.product_name}' 데모 장비를 [정식 도입 및 판매 완료]로 전환하시겠습니까?`)) {
     deal.status = '도입완료·납품';
-    deal.latest_note = `[정식구매 전환] ${new Date().toISOString().slice(0,10)} 데모 평가 성공 후 신규 판매 및 정규 납품 확정!`;
+    deal.latest_note = `[정식구매 전환] ${new Date().toISOString().slice(0, 10)} 데모 평가 성공 후 신규 판매 및 정규 납품 확정!`;
     if (deal.demo_info) deal.demo_info.status = '판매전환완료';
 
     persistSalesDB();
@@ -2912,7 +2917,7 @@ async function convertDemoToSale(hospital, productId) {
     if (supabaseClient) {
       try {
         await supabaseClient.from('pipeline').upsert([deal]);
-      } catch(err) {}
+      } catch (err) { }
     }
   }
 }
@@ -3155,10 +3160,10 @@ function renderProductPills() {
   if (productSearchQuery) {
     filtered = filtered.filter(p => {
       return p.name.toLowerCase().includes(productSearchQuery) ||
-             (p.id && p.id.toLowerCase().includes(productSearchQuery)) ||
-             (p.spec && p.spec.toLowerCase().includes(productSearchQuery)) ||
-             (p.vendor && p.vendor.toLowerCase().includes(productSearchQuery)) ||
-             (p.keywords && p.keywords.some(k => k.toLowerCase().includes(productSearchQuery)));
+        (p.id && p.id.toLowerCase().includes(productSearchQuery)) ||
+        (p.spec && p.spec.toLowerCase().includes(productSearchQuery)) ||
+        (p.vendor && p.vendor.toLowerCase().includes(productSearchQuery)) ||
+        (p.keywords && p.keywords.some(k => k.toLowerCase().includes(productSearchQuery)));
     });
   }
 
@@ -3179,7 +3184,7 @@ function renderProductPills() {
 
   const countDisplayEl = document.getElementById('product-count-display');
   if (countDisplayEl) {
-    countDisplayEl.textContent = productSearchQuery 
+    countDisplayEl.textContent = productSearchQuery
       ? `검색 결과 ${filtered.length}건 / 전체 ERP ${totalCount}개 품목 (거래처 많은순 정렬)`
       : `전체 ERP ${totalCount}개 품목 (거래처 많은순 정렬)`;
   }
@@ -3198,7 +3203,7 @@ function renderProductPills() {
   displayItems.forEach(p => {
     const btn = document.createElement('button');
     btn.className = `product-pill ${p.id === selectedProductId ? 'active' : ''}`;
-    
+
     // Count total deals for this product
     const dealCount = productDealCountMap[p.id] || 0;
     btn.innerHTML = `
@@ -3272,43 +3277,43 @@ function renderProductPipeline(prodId) {
     if (prodId !== 'ALL' && d.product_id !== prodId) return false;
     if (!kanbanHospitalSearchQuery) return true;
     return (d.hospital && d.hospital.toLowerCase().includes(kanbanHospitalSearchQuery)) ||
-           (d.product_name && d.product_name.toLowerCase().includes(kanbanHospitalSearchQuery)) ||
-           (d.product_id && d.product_id.toLowerCase().includes(kanbanHospitalSearchQuery)) ||
-           (d.region && d.region.toLowerCase().includes(kanbanHospitalSearchQuery)) ||
-           (d.sales_rep && d.sales_rep.toLowerCase().includes(kanbanHospitalSearchQuery)) ||
-           (d.latest_note && d.latest_note.toLowerCase().includes(kanbanHospitalSearchQuery));
+      (d.product_name && d.product_name.toLowerCase().includes(kanbanHospitalSearchQuery)) ||
+      (d.product_id && d.product_id.toLowerCase().includes(kanbanHospitalSearchQuery)) ||
+      (d.region && d.region.toLowerCase().includes(kanbanHospitalSearchQuery)) ||
+      (d.sales_rep && d.sales_rep.toLowerCase().includes(kanbanHospitalSearchQuery)) ||
+      (d.latest_note && d.latest_note.toLowerCase().includes(kanbanHospitalSearchQuery));
   });
-  
+
   // 6-Stage Sales Pipeline Partitioning:
   // 1. 발굴·신규접촉 (contact)
-  const contactDeals = deals.filter(d => 
-    (d.status.includes('접촉') || d.status.includes('관계관리') || d.status.includes('발굴') || d.status.includes('니즈')) && 
+  const contactDeals = deals.filter(d =>
+    (d.status.includes('접촉') || d.status.includes('관계관리') || d.status.includes('발굴') || d.status.includes('니즈')) &&
     !d.status.includes('영업중') && !d.status.includes('소개') && !d.status.includes('샘플') && !d.status.includes('견적')
   );
 
   // 2. 제품제안·영업중 (active)
-  const activeDeals = deals.filter(d => 
-    (d.status.includes('영업중') || d.status.includes('소개') || d.status.includes('제안')) && 
+  const activeDeals = deals.filter(d =>
+    (d.status.includes('영업중') || d.status.includes('소개') || d.status.includes('제안')) &&
     !d.status.includes('접촉') && !d.status.includes('견적') && !d.status.includes('샘플')
   );
 
   // 3. 샘플·임상평가 (sample)
-  const sampleDeals = deals.filter(d => 
+  const sampleDeals = deals.filter(d =>
     d.status.includes('샘플') || d.status.includes('데모') || d.status.includes('평가')
   );
 
   // 4. 견적·도입심의 (quote)
-  const quoteDeals = deals.filter(d => 
+  const quoteDeals = deals.filter(d =>
     d.status.includes('견적') || d.status.includes('심의') || d.status.includes('협의') || d.status.includes('결정')
   );
 
   // 5. 도입완료·납품 (won)
-  const wonDeals = deals.filter(d => 
+  const wonDeals = deals.filter(d =>
     d.status === '도입완료·납품' || d.status.includes('납품') || d.status.includes('수주')
   );
 
   // 6. 영업실패·보류 (lost)
-  const lostDeals = deals.filter(d => 
+  const lostDeals = deals.filter(d =>
     d.status === '영업실패·보류' || d.status.includes('실패') || d.status.includes('보류')
   );
 
@@ -3447,12 +3452,12 @@ function handleDragLeave(e) {
 async function handleDropToProductKanban(e, targetStatus) {
   e.preventDefault();
   e.currentTarget.classList.remove('drag-over');
-  
+
   let dragData = currentDraggedDeal || draggedDealInfo;
   if (!dragData) {
     try {
       dragData = JSON.parse(e.dataTransfer.getData('text/plain'));
-    } catch(err) {}
+    } catch (err) { }
   }
   if (!dragData) return;
 
@@ -3524,7 +3529,7 @@ function handleErpFileSelected(event) {
   if (!file) return;
 
   const reader = new FileReader();
-  reader.onload = function(e) {
+  reader.onload = function (e) {
     const text = e.target.result;
     parseErpCsvContent(text);
   };
@@ -3541,7 +3546,7 @@ function parseErpCsvContent(csvText) {
   // Parse CSV rows
   const parsed = [];
   const header = lines[0].split(',').map(h => h.replace(/["']/g, '').trim());
-  
+
   for (let i = 1; i < lines.length; i++) {
     const cols = lines[i].split(',').map(c => c.replace(/["']/g, '').trim());
     if (cols.length >= 2 && cols[0]) {
@@ -3549,7 +3554,7 @@ function parseErpCsvContent(csvText) {
       const name = cols[1] || code;
       const spec = cols[2] || '';
       const cat = cols[3] || 'ERP등록품목';
-      
+
       parsed.push({
         id: code,
         name: spec ? `${name} (${spec})` : name,
@@ -3567,7 +3572,7 @@ function parseErpCsvContent(csvText) {
   pendingErpProducts = parsed;
   document.getElementById('erp-preview-area').style.display = 'block';
   document.getElementById('erp-parsed-summary').textContent = `✅ Ecount ERP 품목 ${parsed.length}건 인식 완료!`;
-  
+
   const previewHtml = parsed.slice(0, 8).map(p => `[${p.id}] ${p.name} (분류: ${p.category})`).join('<br>');
   document.getElementById('erp-parsed-preview').innerHTML = previewHtml + (parsed.length > 8 ? `<br>... 외 ${parsed.length - 8}개 품목` : '');
   document.getElementById('btn-apply-erp').style.display = 'inline-block';
@@ -3603,7 +3608,7 @@ function initAnalyticsView() {
 
 function renderAnalytics() {
   const logs = window.SALES_DB.activity_logs;
-  
+
   // 1. Rep Activity
   const repCounts = {};
   logs.forEach(l => {
@@ -3726,7 +3731,7 @@ function renderExcelLogsTable() {
   const repFilter = document.getElementById('excel-filter-rep')?.value || '';
   const actionFilter = document.getElementById('excel-filter-action')?.value || '';
   const regionFilter = document.getElementById('excel-filter-region')?.value || '';
-  
+
   const query = (searchInput?.value || '').trim().toLowerCase();
   if (clearBtn) clearBtn.style.display = query ? 'block' : 'none';
 
@@ -3736,7 +3741,7 @@ function renderExcelLogsTable() {
   }
 
   const allLogs = window.SALES_DB.activity_logs;
-  
+
   // Filter logic
   currentFilteredExcelLogs = allLogs.map((log, origIndex) => ({ ...log, origIndex })).filter(log => {
     if (repFilter && log.sales_rep !== repFilter) return false;
@@ -3757,16 +3762,16 @@ function renderExcelLogsTable() {
     const prodCode = (log.product_code || '').toLowerCase();
 
     return hosp.includes(query) ||
-           cleanHosp.includes(cleanQ) ||
-           rep.includes(query) ||
-           action.includes(query) ||
-           title.includes(query) ||
-           title.replace(/\s+/g, '').includes(cleanQ) ||
-           note.includes(query) ||
-           note.replace(/\s+/g, '').includes(cleanQ) ||
-           nextAction.includes(query) ||
-           prodStr.includes(query) ||
-           prodCode.includes(query);
+      cleanHosp.includes(cleanQ) ||
+      rep.includes(query) ||
+      action.includes(query) ||
+      title.includes(query) ||
+      title.replace(/\s+/g, '').includes(cleanQ) ||
+      note.includes(query) ||
+      note.replace(/\s+/g, '').includes(cleanQ) ||
+      nextAction.includes(query) ||
+      prodStr.includes(query) ||
+      prodCode.includes(query);
   });
 
   // Sort by date descending (Newest first, zero-padded via normalizeStandardDate)
@@ -3885,7 +3890,7 @@ function exportLogsToCSV() {
   const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
   const link = document.createElement("a");
   const url = URL.createObjectURL(blob);
-  const now = new Date().toISOString().slice(0,10);
+  const now = new Date().toISOString().slice(0, 10);
   link.setAttribute("href", url);
   link.setAttribute("download", `준메디칼_영업일지_마스터_${now}.csv`);
   document.body.appendChild(link);
@@ -3896,7 +3901,7 @@ function exportLogsToCSV() {
 
 function openEditLogModal(hosp, date, title) {
   // Find index in activity_logs
-  const idx = window.SALES_DB.activity_logs.findIndex(l => 
+  const idx = window.SALES_DB.activity_logs.findIndex(l =>
     l.hospital === hosp && l.date === date && (l.title === title || l.note === title)
   );
   if (idx !== -1) {
@@ -3924,19 +3929,19 @@ function openEditActivityLogModal(logIndex) {
   document.getElementById('edit-log-sales-rep').value = log.sales_rep || '이우식';
   document.getElementById('edit-log-date').value = log.date || new Date().toISOString().slice(0, 10).replace(/-/g, '/');
   document.getElementById('edit-log-action-type').value = log.action_type || '제품설명·소개';
-  
+
   const prodName = (log.products && log.products.length) ? log.products[0] : (log.product_name || '일반 제안 품목');
   const prodCode = log.product_code || 'PROD_GENERAL';
-  
+
   document.getElementById('edit-log-product-name').value = prodName;
   document.getElementById('edit-log-product-code').value = prodCode;
   document.getElementById('edit-log-product-name-display').textContent = prodName;
   document.getElementById('edit-log-product-code-display').textContent = `[${prodCode}]`;
-  
+
   document.getElementById('edit-log-title').value = log.title || '';
   document.getElementById('edit-log-note').value = log.note || '';
   document.getElementById('edit-log-next-action').value = log.next_action || '';
-  
+
   document.getElementById('edit-log-erp-search-box').style.display = 'none';
 
   modal.showModal();
@@ -3952,16 +3957,16 @@ function openNewActivityLogModal() {
   document.getElementById('edit-log-sales-rep').value = '이우식';
   document.getElementById('edit-log-date').value = new Date().toISOString().slice(0, 10).replace(/-/g, '/');
   document.getElementById('edit-log-action-type').value = '제품설명·소개';
-  
+
   document.getElementById('edit-log-product-name').value = '일반 제안 품목';
   document.getElementById('edit-log-product-code').value = 'PROD_GENERAL';
   document.getElementById('edit-log-product-name-display').textContent = '일반 제안 품목';
   document.getElementById('edit-log-product-code-display').textContent = '[PROD_GENERAL]';
-  
+
   document.getElementById('edit-log-title').value = '';
   document.getElementById('edit-log-note').value = '';
   document.getElementById('edit-log-next-action').value = '';
-  
+
   document.getElementById('edit-log-erp-search-box').style.display = 'none';
 
   modal.showModal();
@@ -4009,11 +4014,11 @@ function searchErpProductsForLogEdit(keyword) {
       const cleanName = pName.replace(/[\s\-_]/g, '');
 
       return pName.includes(normQ) ||
-             pCode.includes(normQ) ||
-             pSpec.includes(normQ) ||
-             cleanCode.includes(cleanQ) ||
-             cleanName.includes(cleanQ) ||
-             (p.keywords && p.keywords.some(k => String(k).toLowerCase().includes(normQ) || String(k).replace(/[\s\-_]/g, '').includes(cleanQ)));
+        pCode.includes(normQ) ||
+        pSpec.includes(normQ) ||
+        cleanCode.includes(cleanQ) ||
+        cleanName.includes(cleanQ) ||
+        (p.keywords && p.keywords.some(k => String(k).toLowerCase().includes(normQ) || String(k).replace(/[\s\-_]/g, '').includes(cleanQ)));
     }).slice(0, 30);
   }
 
@@ -4206,7 +4211,7 @@ function saveEditedActivityLog() {
   initHeaderMetrics();
   renderHospitalList();
   renderExcelLogsTable();
-  
+
   closeEditActivityLogModal();
 
   // Refresh active hospital details immediately to the updated hospital
@@ -4236,7 +4241,7 @@ async function deleteActivityLog() {
       const { error } = await delQuery;
       if (error) console.warn('Supabase log delete warning:', error);
       else console.log(`⚡ Deleted log for [${targetHosp}] from Supabase Cloud successfully.`);
-    } catch(err) {
+    } catch (err) {
       console.warn('Supabase log delete error:', err);
     }
   }
@@ -4315,9 +4320,9 @@ function toggleAiParsedProductSearch() {
 function searchErpProductsForAiParser(query) {
   const container = document.getElementById('ai-parse-product-search-results');
   if (!container) return;
-  const rawMaster = (window.ERP_PRODUCTS_MASTER && window.ERP_PRODUCTS_MASTER.length > 0) 
-                  ? window.ERP_PRODUCTS_MASTER 
-                  : (window.SALES_DB ? window.SALES_DB.products : []) || [];
+  const rawMaster = (window.ERP_PRODUCTS_MASTER && window.ERP_PRODUCTS_MASTER.length > 0)
+    ? window.ERP_PRODUCTS_MASTER
+    : (window.SALES_DB ? window.SALES_DB.products : []) || [];
   const master = rawMaster.filter(p => {
     if (p.use_by === 'N' || p.use_by === 'n' || p.is_active === false) return false;
     if (p.status && (p.status.includes('중단') || p.status.includes('중지'))) return false;
@@ -4336,11 +4341,11 @@ function searchErpProductsForAiParser(query) {
       const cleanName = pName.replace(/[\s\-_]/g, '');
 
       return pCode.includes(normQ) ||
-             pName.includes(normQ) ||
-             pSpec.includes(normQ) ||
-             cleanCode.includes(cleanQ) ||
-             cleanName.includes(cleanQ) ||
-             (p.keywords && p.keywords.some(k => String(k).toLowerCase().includes(normQ) || String(k).replace(/[\s\-_]/g, '').includes(cleanQ)));
+        pName.includes(normQ) ||
+        pSpec.includes(normQ) ||
+        cleanCode.includes(cleanQ) ||
+        cleanName.includes(cleanQ) ||
+        (p.keywords && p.keywords.some(k => String(k).toLowerCase().includes(normQ) || String(k).replace(/[\s\-_]/g, '').includes(cleanQ)));
     });
   }
 
@@ -4552,7 +4557,7 @@ ${text}
 
   try {
     return JSON.parse(rawReply);
-  } catch(e) {
+  } catch (e) {
     console.warn("Failed to parse Gemini JSON:", rawReply);
     const cleaned = rawReply.replace(/```json/g, '').replace(/```/g, '').trim();
     return JSON.parse(cleaned);
@@ -4562,9 +4567,9 @@ ${text}
 // ----------------------------------------------------
 // 9-2. Intelligent Hangul Hospital Matching & Verification Engine
 // ----------------------------------------------------
-const HANGUL_CHO_LIST = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
-const HANGUL_JUNG_LIST = ['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅘ','ㅙ','ㅚ','ㅛ','ㅜ','ㅝ','ㅞ','ㅟ','ㅠ','ㅡ','ㅢ','ㅣ'];
-const HANGUL_JONG_LIST = ['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+const HANGUL_CHO_LIST = ['ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅉ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+const HANGUL_JUNG_LIST = ['ㅏ', 'ㅐ', 'ㅑ', 'ㅒ', 'ㅓ', 'ㅔ', 'ㅕ', 'ㅖ', 'ㅗ', 'ㅘ', 'ㅙ', 'ㅚ', 'ㅛ', 'ㅜ', 'ㅝ', 'ㅞ', 'ㅟ', 'ㅠ', 'ㅡ', 'ㅢ', 'ㅣ'];
+const HANGUL_JONG_LIST = ['', 'ㄱ', 'ㄲ', 'ㄳ', 'ㄴ', 'ㄵ', 'ㄶ', 'ㄷ', 'ㄹ', 'ㄺ', 'ㄻ', 'ㄼ', 'ㄽ', 'ㄾ', 'ㄿ', 'ㅀ', 'ㅁ', 'ㅂ', 'ㅄ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
 
 function decomposeHangul(str) {
   if (!str) return '';
@@ -4696,7 +4701,7 @@ function calculateHospitalSimilarity(inputName, candidateName, candidateRegion =
 function findSimilarHospitals(inputName) {
   if (!inputName || inputName === '기타 거래처') return { exact: null, suggestions: [], isNew: false };
   const cleanInput = inputName.trim().replace(/\s+/g, '');
-  
+
   const dbHospitals = (window.SALES_DB && window.SALES_DB.hospitals) ? window.SALES_DB.hospitals : [];
   const erpCustomers = window.ERP_CUSTOMERS_MASTER || [];
 
@@ -5135,7 +5140,7 @@ async function parseSalesText() {
     if (label) label.innerHTML = `⏳ AI 정밀 분석 중...`;
 
     const isGeminiMode = Boolean(geminiConfig.apiKey && geminiConfig.engineType !== 'local');
-    
+
     if (isGeminiMode) {
       try {
         const geminiRes = await callGeminiAPI(text);
@@ -5369,10 +5374,10 @@ function promptHospitalConfirmation(rawHospName, suggestions) {
           </div>
           <div style="display: flex; flex-direction: column; gap: 6px;">
             ${suggestions.slice(0, 3).map(s => {
-              const sName = s.hospital.name;
-              const sPct = Math.round(s.score * 100);
-              const sRegion = s.hospital.region || '';
-              return `
+        const sName = s.hospital.name;
+        const sPct = Math.round(s.score * 100);
+        const sRegion = s.hospital.region || '';
+        return `
                 <button type="button" class="btn-sug-choice" data-hosp="${escapeHtml(sName)}" style="
                   display: flex; align-items: center; justify-content: space-between;
                   padding: 9px 12px; background: #ffffff; border: 1.5px solid #fde68a; border-radius: 8px;
@@ -5383,7 +5388,7 @@ function promptHospitalConfirmation(rawHospName, suggestions) {
                   <span style="font-size: 11px; background: #fef3c7; color: #b45309; padding: 2px 7px; border-radius: 12px; font-weight: 700;">${sPct}% 일치</span>
                 </button>
               `;
-            }).join('')}
+      }).join('')}
           </div>
           <div style="font-size: 11.5px; color: #92400e; margin-top: 8px; line-height: 1.4;">
             ※ 위 병원의 오타라면 위 버튼을 눌러 바로 변경 저장할 수 있습니다.
@@ -5467,7 +5472,7 @@ async function saveParsedLogToDB() {
   const userRep = document.getElementById('parse-edit-sales-rep')?.value || currentAiSelectedRep;
   const dateStr = document.getElementById('parse-edit-date')?.value.trim() || new Date().toISOString().slice(0, 10).replace(/-/g, '/');
   const rawHospName = (document.getElementById('parse-edit-hospital')?.value || '').trim();
-  
+
   if (!rawHospName || rawHospName === '기타 거래처') {
     alert("거래처(병원명)를 올바르게 입력해주세요.");
     document.getElementById('parse-edit-hospital')?.focus();
@@ -5477,7 +5482,7 @@ async function saveParsedLogToDB() {
   // 0. Hospital Verification & Strict Safety Guard (Option A)
   let hospName = normalizeHospitalName(rawHospName);
   let cleanHospName = (hospName || '').replace(/\s+/g, '');
-  
+
   const existingHosp = window.SALES_DB.hospitals.find(h => (h.name || '').replace(/\s+/g, '') === cleanHospName);
   const erpMatch = (window.ERP_CUSTOMERS_MASTER || []).find(c => (c.clean_name || c.name).replace(/\s+/g, '') === cleanHospName || (c.name || '').replace(/\s+/g, '') === cleanHospName);
   if (!existingHosp && !erpMatch) {
@@ -5488,7 +5493,7 @@ async function saveParsedLogToDB() {
     } else {
       const simRes = findSimilarHospitals(rawHospName);
       const choice = await promptHospitalConfirmation(rawHospName, simRes.suggestions || []);
-      
+
       if (choice.action === 'change') {
         hospName = choice.hospital;
         cleanHospName = (hospName || '').replace(/\s+/g, '');
@@ -5521,11 +5526,11 @@ async function saveParsedLogToDB() {
   let finalProdName = rawProdName;
 
   const isGreetingOrNoDeal = (
-    actionType === '관계관리' || 
-    actionType === '신규접촉' || 
-    actionType === '수금·결제' || 
-    rawProdName.includes('단순') || 
-    rawProdName.includes('인사') || 
+    actionType === '관계관리' ||
+    actionType === '신규접촉' ||
+    actionType === '수금·결제' ||
+    rawProdName.includes('단순') ||
+    rawProdName.includes('인사') ||
     rawProdName.includes('품목 미정') ||
     rawProdName.includes('원장님 부재') ||
     rawProdName.includes('면담 불발')
@@ -5670,8 +5675,8 @@ async function saveParsedLogToDB() {
   let resolvedAsDeals = [];
   const isASCompletion = noteVal.includes('A/S 수리완료') || noteVal.includes('A/S 조치완료') || noteVal.includes('수리 완료') || (actionType === 'A/S·클레임' && (salesStatus === '도입완료·납품' || noteVal.includes('출고')));
   if (isASCompletion) {
-    resolvedAsDeals = window.SALES_DB.pipeline.filter(d => 
-      (d.hospital || '').replace(/\s+/g, '') === cleanHospName && 
+    resolvedAsDeals = window.SALES_DB.pipeline.filter(d =>
+      (d.hospital || '').replace(/\s+/g, '') === cleanHospName &&
       (d.product_id === finalProdCode || d.product_name === finalProdName || finalProdCode === 'PROD_GENERAL') &&
       ((d.as_info && d.as_info.status && d.as_info.status.includes('접수')) || d.status === 'A/S접수·처리')
     );
@@ -5687,11 +5692,11 @@ async function saveParsedLogToDB() {
   // 3. Update Hospital Master Stats (Create new hospital entry if not exists)
   let hosp = window.SALES_DB.hospitals.find(h => (h.name || '').replace(/\s+/g, '') === cleanHospName);
   if (!hosp) {
-    const region = erpMatch ? (erpMatch.region || '세종충북') : 
-                   (hospName.includes('천안') || hospName.includes('아산') || hospName.includes('앙즈로') || hospName.includes('연세하임')) ? '천안아산' : 
-                   (hospName.includes('대전') || hospName.includes('논산')) ? '대전논산' :
-                   (hospName.includes('서산') || hospName.includes('당진')) ? '서산당진' :
-                   (hospName.includes('평택') || hospName.includes('안성') || hospName.includes('수원')) ? '경기' : '세종충북';
+    const region = erpMatch ? (erpMatch.region || '세종충북') :
+      (hospName.includes('천안') || hospName.includes('아산') || hospName.includes('앙즈로') || hospName.includes('연세하임')) ? '천안아산' :
+        (hospName.includes('대전') || hospName.includes('논산')) ? '대전논산' :
+          (hospName.includes('서산') || hospName.includes('당진')) ? '서산당진' :
+            (hospName.includes('평택') || hospName.includes('안성') || hospName.includes('수원')) ? '경기' : '세종충북';
     hosp = {
       name: hospName,
       region: region,
@@ -5784,7 +5789,7 @@ async function saveParsedLogToDB() {
         }
         await Promise.all(tasks);
         console.log('⚡ AI Smart Log successfully saved to Supabase cloud in parallel!');
-      } catch(err) {
+      } catch (err) {
         console.warn('Supabase cloud insert error:', err);
       }
     })();
@@ -6018,11 +6023,11 @@ async function saveEditedHospitalProfile() {
       otherHosp.contacts = Array.from(new Set((otherHosp.contacts || []).concat(hosp.contacts || [])));
       otherHosp.total_logs = (otherHosp.total_logs || 0) + (hosp.total_logs || 0);
       window.SALES_DB.hospitals = window.SALES_DB.hospitals.filter(h => h !== hosp);
-      
+
       if (supabaseClient) {
         try {
           await supabaseClient.from('hospitals').delete().eq('name', oldHospName);
-        } catch(e) {
+        } catch (e) {
           console.warn('Old hospital delete error on merge:', e);
         }
       }
@@ -6056,7 +6061,7 @@ async function saveEditedHospitalProfile() {
         status: hosp.status || '활동병원'
       }]);
       console.log('⚡ Hospital profile synced to Supabase Cloud:', hosp.name);
-    } catch(err) {
+    } catch (err) {
       console.warn('Supabase hospital upsert error:', err);
     }
   }
@@ -6102,7 +6107,7 @@ async function deleteCurrentHospital() {
         await supabaseClient.from('pipeline').delete().eq('hospital', oldHospName);
       }
       console.log(`⚡ Deleted [${oldHospName}] and its associated logs/deals from Supabase Cloud.`);
-    } catch(err) {
+    } catch (err) {
       console.warn('Supabase delete hospital error:', err);
     }
   }
@@ -6171,7 +6176,7 @@ async function resolveCurrentHospitalAS() {
     region: "세종충북",
     contact: "담당자"
   };
-  
+
   if (window.SALES_DB && window.SALES_DB.activity_logs) {
     window.SALES_DB.activity_logs.unshift(logEntry);
   }
@@ -6188,7 +6193,7 @@ async function resolveCurrentHospitalAS() {
       }
       await client.from('activity_logs').insert([logEntry]);
       console.log('⚡ A/S resolution synced to Supabase Cloud');
-    } catch(err) {
+    } catch (err) {
       console.warn('Supabase A/S resolve error:', err);
     }
   }
@@ -6219,7 +6224,7 @@ function handleClipboardPasteEvent(e) {
 
       e.preventDefault();
       const reader = new FileReader();
-      reader.onload = function(evt) {
+      reader.onload = function (evt) {
         const base64Data = evt.target.result;
         applyPastedImage(base64Data);
       };
@@ -6231,7 +6236,7 @@ function handleClipboardPasteEvent(e) {
 
 function applyPastedImage(base64Data) {
   tempPastedProofImageBase64 = base64Data;
-  
+
   const previewContainer = document.getElementById('proof-preview-container');
   const previewImg = document.getElementById('proof-preview-img');
   const dateEl = document.getElementById('proof-image-date');
@@ -6250,7 +6255,7 @@ function handleProofFileSelect(e) {
   if (!file) return;
 
   const reader = new FileReader();
-  reader.onload = function(evt) {
+  reader.onload = function (evt) {
     applyPastedImage(evt.target.result);
   };
   reader.readAsDataURL(file);
@@ -6320,7 +6325,7 @@ async function saveProofImageChanges() {
 
   persistSalesDB();
   recalcGlobalStats();
-  
+
   if (selectedHospitalName) {
     selectHospital(selectedHospitalName);
   }
@@ -6333,7 +6338,7 @@ async function saveProofImageChanges() {
     try {
       await supabaseClient.from('pipeline').upsert([currentProofEditingDeal]);
       console.log('⚡ Proof image synced to Supabase Cloud');
-    } catch(err) {
+    } catch (err) {
       console.warn('Supabase proof image sync error:', err);
     }
   }
@@ -6392,7 +6397,7 @@ function renderExpenditureReport() {
     const hosp = (window.SALES_DB && window.SALES_DB.hospitals) ? window.SALES_DB.hospitals.find(h => (h.name || '').replace(/\s+/g, '') === (d.hospital || '').replace(/\s+/g, '')) : null;
     const region = d.region || (hosp ? hosp.region : '세종충북');
     const doctor = (hosp && Array.isArray(hosp.contacts) && hosp.contacts.length > 0) ? hosp.contacts.join(', ') : '원장/담당의';
-    
+
     // Find EDI code from master products
     const prodMaster = (window.ERP_PRODUCTS_MASTER || []).concat(window.SALES_DB ? (window.SALES_DB.products || []) : []);
     const foundProd = prodMaster.find(p => p.code === d.product_id || p.id === d.product_id);
@@ -6439,7 +6444,7 @@ function renderExpenditureReport() {
 
   if (query) {
     const q = query.replace(/\s+/g, '');
-    filtered = filtered.filter(r => 
+    filtered = filtered.filter(r =>
       r.hospital.toLowerCase().includes(query) ||
       r.hospital.replace(/\s+/g, '').toLowerCase().includes(q) ||
       r.productName.toLowerCase().includes(query) ||
@@ -6456,7 +6461,7 @@ function renderExpenditureReport() {
 
   filtered.forEach((r, idx) => {
     const tr = document.createElement('tr');
-    
+
     let proofCellHtml = '';
     if (r.hasProof) {
       proofCellHtml = `
@@ -6479,7 +6484,7 @@ function renderExpenditureReport() {
       `;
     }
 
-    const typeBadge = r.isEquip 
+    const typeBadge = r.isEquip
       ? `<span class="mini-badge" style="background:rgba(245,158,11,0.15); color:#fcd34d; border:1px solid rgba(245,158,11,0.3);">🔬 임상데모</span>`
       : `<span class="mini-badge" style="background:rgba(56,189,248,0.15); color:#7dd3fc; border:1px solid rgba(56,189,248,0.3);">🧪 견본품샘플</span>`;
 
@@ -6511,9 +6516,9 @@ function exportExpenditureToCSV() {
   }
 
   const prodMaster = (window.ERP_PRODUCTS_MASTER || []).concat(window.SALES_DB ? (window.SALES_DB.products || []) : []);
-  
+
   let csv = "\uFEFFNo,구분,요양기관명(병원명),지역,의료인성명/직함,의료기기명(제품명),표준코드/품목코드,보험코드(EDI),제공/대여일자,수량/단위,담당영업사원,서명인수증증빙여부\n";
-  
+
   targetDeals.forEach((d, idx) => {
     const isEquip = isEquipmentProduct(d.product_name, d.product_id, d.latest_note);
     const hosp = (window.SALES_DB && window.SALES_DB.hospitals) ? window.SALES_DB.hospitals.find(h => (h.name || '').replace(/\s+/g, '') === (d.hospital || '').replace(/\s+/g, '')) : null;
@@ -6614,7 +6619,7 @@ async function openProductCatalogPdf(relPath, filename, codeOrName, event) {
 
   const slackCmd = `!카탈로그 ${codeOrName}`;
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(slackCmd).catch(() => {});
+    navigator.clipboard.writeText(slackCmd).catch(() => { });
   }
   showToast(`📄 [${filename}] 슬랙 명령어(${slackCmd})가 복사되었습니다! #영업도우미 채널에 붙여넣으시면 PDF가 전송됩니다.`);
 }
@@ -6750,11 +6755,11 @@ async function triggerProductSearch() {
       const edi = (p.edi || '').toLowerCase();
       const cleanEdi = edi.replace(/[\s-_]/g, '');
       const vendor = (p.vendor || '').toLowerCase();
-      
+
       // 제품코드 일치 (완전일치 or 부분일치 or 하이픈 제외 일치)
       const isCodeMatch = code.includes(qLower) || cleanCode.includes(cleanQ) || (cleanQ.length >= 2 && cleanCode === cleanQ);
       const isEdiMatch = edi.includes(qLower) || cleanEdi.includes(cleanQ);
-      
+
       return isCodeMatch || isEdiMatch || name.includes(qLower) || spec.includes(qLower) || vendor.includes(qLower);
     });
 
@@ -7686,7 +7691,7 @@ function processEcountImageFile(file) {
   }
 
   const reader = new FileReader();
-  reader.onload = function(e) {
+  reader.onload = function (e) {
     const dataUrl = e.target.result;
     const parts = dataUrl.split(",");
     currentEcountImageMime = file.type || "image/png";
@@ -7696,7 +7701,7 @@ function processEcountImageFile(file) {
     const previewContainer = document.getElementById("ecount-preview-container");
     const previewImg = document.getElementById("ecount-preview-img");
     const promptBox = document.getElementById("ecount-dropzone-prompt");
-    
+
     if (previewImg) previewImg.src = dataUrl;
     if (previewContainer) previewContainer.style.display = "flex";
     if (promptBox) promptBox.style.display = "none";
@@ -7720,13 +7725,13 @@ function triggerEcountReanalyze() {
 async function runEcountVisionAnalysis(b64Data, mimeType) {
   const loadingState = document.getElementById("ecount-loading-state");
   const formFields = document.getElementById("ecount-form-fields");
-  
+
   if (loadingState) loadingState.style.display = "block";
 
   // API Key 로드 (브라우저 로컬 설정에 등록된 키만 사용)
   let apiKey = (typeof geminiConfig !== "undefined" && geminiConfig.apiKey)
-               ? geminiConfig.apiKey
-               : (localStorage.getItem("JUN_GEMINI_CONFIG_V1_KEY") || "").trim();
+    ? geminiConfig.apiKey
+    : (localStorage.getItem("JUN_GEMINI_CONFIG_V1_KEY") || "").trim();
 
   if (!apiKey) {
     if (loadingState) loadingState.style.display = "none";
@@ -7987,7 +7992,7 @@ function saveCustomProductFromEcount(applyToCurrentLog) {
   // 4. 모달 닫기 및 알림
   closeEcountProductRegisterModal();
 
-  const successMsg = applyToCurrentLog 
+  const successMsg = applyToCurrentLog
     ? `✨ [${name}] 신규 품목이 등록되었으며, 현재 일지에 즉시 반영되었습니다!`
     : `✨ [${name}] 신규 품목이 사내 품목 마스터에 등록되었습니다!`;
 
@@ -7996,7 +8001,7 @@ function saveCustomProductFromEcount(applyToCurrentLog) {
 
 // 10. 전역 클립보드 붙여넣기(Ctrl + V) 이벤트 리스너 등록
 function initEcountPasteListener() {
-  window.addEventListener("paste", function(e) {
+  window.addEventListener("paste", function (e) {
     // 텍스트 인풋창에서 일반 글자 붙여넣기는 정상 동작하도록 둠
     const activeEl = document.activeElement;
     const isTextInput = activeEl && (activeEl.tagName === "INPUT" || activeEl.tagName === "TEXTAREA") && activeEl.id !== "ecount-dropzone";
@@ -8335,7 +8340,7 @@ async function handleEdiMonthlyFileChange(files) {
   if (tbody) tbody.innerHTML = '';
 
   const reader = new FileReader();
-  reader.onload = function(e) {
+  reader.onload = function (e) {
     try {
       const data = new Uint8Array(e.target.result);
       const wb = XLSX.read(data, { type: 'array' });
@@ -8596,7 +8601,7 @@ async function handleSalesIncrementalFileChange(files) {
   if (execBtn) execBtn.style.display = 'none';
 
   const reader = new FileReader();
-  reader.onload = async function(e) {
+  reader.onload = async function (e) {
     try {
       const data = new Uint8Array(e.target.result);
       const wb = XLSX.read(data, { type: 'array' });

@@ -18,11 +18,11 @@
   <meta name="apple-mobile-web-app-title" content="MEDI-SALES">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-  <link rel="stylesheet" href="app.css?v=jun-V1-050">
+  <link rel="stylesheet" href="app.css?v=jun-V1-051">
   <!-- Supabase JS Client (Loaded in Head for Realtime Multi-PC Sync) -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <script src="app.js?v=jun-V1-050"></script>
+  <script src="app.js?v=jun-V1-051"></script>
 </head>
 
 <body>
@@ -38,8 +38,7 @@
         <input type="email" id="auth-email-input" placeholder="사내 이메일 입력" autocomplete="email"
           onkeydown="if(event.key==='Enter') document.getElementById('auth-password-input').focus()">
         <input type="password" id="auth-password-input" placeholder="비밀번호 입력" autocomplete="current-password"
-          style="margin-top:8px;"
-          onkeydown="if(event.key==='Enter') checkAuthPassword()">
+          style="margin-top:8px;" onkeydown="if(event.key==='Enter') checkAuthPassword()">
         <button id="auth-login-btn" class="btn-primary" onclick="checkAuthPassword()" style="margin-top:10px;">
           🔓 로그인 및 대시보드 접속
         </button>
@@ -62,11 +61,11 @@
         <div class="brand-icon">🩺</div>
         <div class="brand-text">
           <div class="brand-title-wrap">
-            <span class="app-version-badge" id="app-version-tag" title="시스템 빌드 버전">jun-V1-050</span>
+            <span class="app-version-badge" id="app-version-tag" title="시스템 빌드 버전">jun-V1-051</span>
             <button type="button" class="btn-cloud-sync" onclick="fetchLatestFromSupabase(true)"
               title="클라우드 최신 실시간 동기화">🔄</button>
-            <button type="button" class="btn-cloud-sync" onclick="signOutUser()"
-              title="로그아웃" style="font-size:0.85em; opacity:0.7;">🔒</button>
+            <button type="button" class="btn-cloud-sync" onclick="signOutUser()" title="로그아웃"
+              style="font-size:0.85em; opacity:0.7;">🔒</button>
             <h1>MEDI-SALES 360°</h1>
           </div>
           <p>의료기기 스마트 영업관리 & 파이프라인 플랫폼</p>
