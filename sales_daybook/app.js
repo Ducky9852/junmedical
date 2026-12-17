@@ -1,10 +1,10 @@
-const APP_VERSION = "jun-V1-049";
+const APP_VERSION = "jun-V1-050";
 window.APP_VERSION = APP_VERSION;
 console.log(`🩺 [JUN MEDICAL] MEDI-SALES 360° System Build Version: [${APP_VERSION}] loaded.`);
 
 // [보안] 클라이언트 PIN 인증 제거 — Supabase Auth 이메일+비밀번호 인증으로 대체
 // [보안] 정적 DB 파일(sales_database.js/json, erp_customers.json, erp_products.json) 배포 제거 — 로그인 후 Supabase Cloud 전용 로드
-const DB_STORAGE_KEY = "JUN_SALES_DB_PERSISTED_V25_JUN_V1_049";
+const DB_STORAGE_KEY = "JUN_SALES_DB_PERSISTED_V26_JUN_V1_050";
 const SUPABASE_URL = "https://hkvguhttmxclyaeskznk.supabase.co";
 const SUPABASE_KEY = "sb_publishable_qZvInHl5ds9HXTJ_cMF7-g_0P-SefMJ";
 
@@ -242,12 +242,13 @@ function isEquipmentProduct(prodName = '', prodId = '', note = '') {
 function isActiveDemoOrSampleDeal(d) {
   if (!d) return false;
   if (d.status === '도입완료·납품' || d.status === '영업실패·보류' || d.status === 'A/S접수·처리') return false;
+  const diStatus = String((d.demo_info && d.demo_info.status) || '');
+  if (diStatus.includes('회수') || diStatus.includes('종료') || diStatus.includes('완료')) return false;
   return (
     d.status === '의료장비 데모' ||
     d.status === '소모품 샘플' ||
     d.status === '데모·샘플평가' ||
-    d.status === '샘플·임상평가' ||
-    Boolean(d.demo_info && d.demo_info.status && d.demo_info.status.includes('진행'))
+    d.status === '샘플·임상평가'
   );
 }
 
@@ -1497,6 +1498,16 @@ async function syncPipelineDealToCloud(deal) {
   if (!client) return;
 
   try {
+    // [정합성 보장] status와 demo_info.status 자동 동기화
+    const isDemoStage = (deal.status === '의료장비 데모' || deal.status === '소모품 샘플' || deal.status === '데모·샘플평가' || deal.status === '샘플·임상평가');
+    if (deal.demo_info && typeof deal.demo_info === 'object') {
+      if (deal.status === '도입완료·납품') {
+        deal.demo_info = { ...deal.demo_info, status: '도입완료' };
+      } else if (!isDemoStage && String(deal.demo_info.status || '').includes('진행')) {
+        deal.demo_info = { ...deal.demo_info, status: '회수/종료' };
+      }
+    }
+
     const payload = {
       hospital: deal.hospital,
       region: deal.region || '세종충북',
@@ -1523,11 +1534,15 @@ async function syncPipelineDealToCloud(deal) {
         console.log(`☁️ Supabase pipeline updated: [${deal.hospital}] ${deal.product_name} -> ${deal.status}`);
       }
     } else {
-      const { error } = await client
+      // [중복 방지] insert 후 반환된 id를 즉시 deal.id에 기록해 후속 수정 시 중복 row 생성 차단
+      const { data, error } = await client
         .from('pipeline')
-        .upsert([payload]);
+        .insert([payload])
+        .select('id');
       if (error) {
-        console.warn('Supabase pipeline upsert error:', error);
+        console.warn('Supabase pipeline insert error:', error);
+      } else if (data && data[0] && data[0].id) {
+        deal.id = data[0].id;
       }
     }
   } catch(err) {
@@ -5544,7 +5559,11 @@ async function saveParsedLogToDB() {
   const isDemoAction = (actionType === '샘플·데모' || actionType === '의료장비 데모' || actionType === '소모품 샘플' || salesStatus === '의료장비 데모' || salesStatus === '소모품 샘플' || salesStatus === '데모·샘플평가');
 
   if (!isGreetingOrNoDeal) {
-    deal = window.SALES_DB.pipeline.find(d => (d.hospital || '').replace(/\s+/g, '') === cleanHospName && (d.product_id === finalProdCode || d.product_name === finalProdName));
+    const targetCanonHosp = getCanonicalHospitalKey(hospName);
+    deal = window.SALES_DB.pipeline.find(d =>
+      (getCanonicalHospitalKey(d.hospital) === targetCanonHosp || (d.hospital || '').replace(/\s+/g, '') === cleanHospName) &&
+      (d.product_id === finalProdCode || d.product_name === finalProdName)
+    );
     if (!deal) {
       deal = {
         hospital: hospName,
@@ -5569,6 +5588,8 @@ async function saveParsedLogToDB() {
       deal.latest_note = noteVal;
       if (isDemoAction) {
         deal.demo_info = { date: dateStr, note: noteVal, status: '평가진행중' };
+      } else if (deal.demo_info && typeof deal.demo_info === 'object') {
+        deal.demo_info = { ...deal.demo_info, status: salesStatus === '도입완료·납품' ? '도입완료' : '회수/종료' };
       }
       if (actionType === 'A/S·클레임') {
         deal.as_info = { date: dateStr, note: noteVal, status: '접수완료' };
